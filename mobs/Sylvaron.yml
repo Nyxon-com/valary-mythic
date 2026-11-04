@@ -1,0 +1,72 @@
+Sylvaron:
+  Type: SKELETON
+  Faction: terra
+  Health: '1300'
+  Damage: '29'
+  BossBar:
+    Enabled: true
+    Title: '<b><color:#4AFF5C> ꜱʏʟᴠᴀʀᴏɴ</b> &7| <caster.hp> &a❤ '
+    Range: 40
+    Color: GREEN
+    Style: NOTCHED_20
+  
+  KillMessages: []
+  
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - players
+  
+  Options:
+    MovementSpeed: '0.32'
+    MaxCombatDistance: 64
+    FollowRange: 64
+    KnockbackResistance: 1
+    PreventOtherDrops: true
+    AlwaysShowName: false
+    scale: 1
+    Silent: true
+    Invisible: false
+    PreventSunburn: true
+    PreventRandomEquipment: true
+  
+  Skills:
+  - model{mid=vine_guardian;save=true;scale=1.25} @self ~onSpawn # modello 3D allo spawn
+  - model{mid=vine_guardian;save=true;scale=1.25} @self ~onLoad # rimette il modello se il chunk ricarica
+  - defaultstate{mid=vine_guardian;type=idle;state=idle} @self ~onSpawn # da fermo usa l'animazione idle
+  - defaultstate{mid=vine_guardian;type=walk;state=walk} @self ~onSpawn # in movimento usa l'animazione walk
+  - setstance{s=neutral} @self ~onSpawn # parte in neutral, così il random può partire
+  - potion{type=FIRE_RESISTANCE;duration=999999;level=0} @self ~onSpawn # immune al fuoco
+  - attribute{attr=GENERIC_ATTACK_KNOCKBACK;a=0} @self ~onSpawn # i suoi colpi non spingono
+  - setvariable{var=caster.syl_shield;value=0;type=INTEGER} @self ~onSpawn # scudo delle radici spento
+  - setvariable{var=caster.boss_pin;type=LOCATION} @self ~onSpawn # salva il punto di spawn
+  - skill{s=Sylvaronspawn} @self ~onSpawn # intro: fermo e invulnerabile, poi torna in combat
+  - skill{s=Boss_Pin} @self ~onTimer:1 ?stance{s=spawning} # durante lo spawn resta inchiodato al punto
+  - skill{s=Sylvaron_Hold} @self ~onTimer:1 ?variableEquals{var=caster.boss_hold;value=1} # al centro: AI spenta e velocità a zero
+  - cancelevent{sync=true} @self ~onDamaged ?stance{s=spawning} # niente danno durante lo spawn
+  - skill{s=Sylvaron_GotHit} @self ~onDamaged # suoni e particelle verdi quando lo colpiscono
+  - skill{s=Sylvaron_Random} @self ~onTimer:190 >50% # sopra metà vita, ogni 9.5s pesca una skill
+  - skill{s=Sylvaron_Random} @self ~onTimer:160 <50% # sotto metà vita, ogni 8s
+  - skill{s=Sylvaron_Random} @self ~onTimer:160 =50% # a metà vita, ogni 8s
+  - skill{s=Sylvaron_IdleAura} @self ~onTimer:35 # anello verde ai piedi, solo in neutral
+  - skill{s=Sylvaron_HitSwing} @target ~onAttack # suoni e scia verde sul colpo in melee
+  - cancelevent{sync=true} @self ~onDamaged ?varEquals{var=caster.syl_shield;value=1} # invulnerabile finché le radici sono vive
+  - skill{s=Sylvaron_Cleanup} @self ~onDeath # toglie radici, pozzanghere e torrette
+  - message{m="<b><gradient:#D009E5:#DE0EBF>BOS</gradient><gradient:#DE0EBF:#DE0EBF>S</gradient></b>&7»
+    <trigger.name> ha sconfitto <b><color:#4AFF5C>ꜱʏʟᴠᴀʀᴏɴ</b>&7"} @PlayersInWorld
+    ~onDeath # annuncio kill a chi è nel mondo
+  
+  Drops:
+  - cmd{command="crate give <trigger.name> sylvaron 1"} 1 1
+  - cmd{command="mmocore admin exp give <trigger.name> main 11"} 1 1
+  - cmd{command="mmoitems give MATERIAL OCCHIO_SYLVARON <trigger.name> 1"} 1 0.01
+  - cmd{command="mmoitems give GEM_STONE SCARLATTITE0 <trigger.name> 1"} 1 0.08
+  - cmd{command="mmoitems give GEM_STONE MAGMITE0 <trigger.name> 1"} 1 0.08
+  - cmd{command="mmoitems give GEM_STONE SOLARITE0 <trigger.name> 1"} 1 0.08
+  - cmd{command="mmoitems give GEM_STONE TENEBRITE0 <trigger.name> 1"} 1 0.08
+  - cmd{command="mmoitems give GEM_STONE TORMALINA0 <trigger.name> 1"} 1 0.08
+  - cmd{command="crate give <trigger.name> talassa 1"} 1 0.01
+

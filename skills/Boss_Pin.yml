@@ -1,0 +1,4 @@
+Boss_Pin:
+  Skills:
+  - teleport{unsafe=true} @VariableLocation{var=caster.boss_pin}
+  - velocity{mode=SET;velocityx=0;velocityy=0;velocityz=0} @self

@@ -1,0 +1,62 @@
+
+Putran:
+  Type: SKELETON
+  Faction: marte
+  Health: '4200'
+  Damage: '46'
+  BossBar:
+    Enabled: true
+    Title: '<b><gradient:#B01020:#FF4D6A> ᴘᴜᴛʀᴀɴ</b> &7| <caster.hp> &c❤ '
+    Range: 48
+    Color: RED
+    Style: NOTCHED_20
+  Equipment:
+  - mmoitems{type=ARMOR;id=ELMO_PUTRAN} HEAD
+  - mmoitems{type=ARMOR;id=CORAZZA_PUTRAN} CHEST
+  - mmoitems{type=ARMOR;id=GAMBALI_PUTRAN} LEGS
+  - mmoitems{type=ARMOR;id=STIVALI_PUTRAN} FEET
+  - AIR HAND
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - movetowardstarget
+  - randomstroll
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - players
+  Options:
+    MovementSpeed: '0.34'
+    MaxCombatDistance: 64
+    FollowRange: 64
+    KnockbackResistance: 1
+    Despawn: false
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    Silent: true
+    Invisible: true
+    PreventSunburn: true
+    AlwaysShowName: false
+    scale: 1.15
+  Skills:
+  - setstance{s=neutral} @self ~onSpawn
+  - potion{type=FIRE_RESISTANCE;duration=999999;level=0} @self ~onSpawn
+  - attribute{attr=GENERIC_ATTACK_KNOCKBACK;a=0} @self ~onSpawn
+  - setvariable{var=caster.boss_pin;type=LOCATION} @self ~onSpawn
+  - skill{s=Putranspawn} @self ~onSpawn
+  - skill{s=Boss_Pin} @self ~onTimer:1 ?stance{s=spawning}
+  - skill{s=Putran_Hold} @self ~onTimer:1 ?variableEquals{var=caster.boss_hold;value=1}
+  - cancelevent{sync=true} @self ~onDamaged ?stance{s=spawning}
+  - skill{s=Putran_GotHit} @self ~onDamaged
+  - skill{s=Putran_Random} @target ~onTimer:180 >50%
+  - skill{s=Putran_Random} @target ~onTimer:160 <50%
+  - skill{s=Putran_Random} @target ~onTimer:160 =50%
+  - skill{s=Putran_IdleAura} @self ~onTimer:35
+  - skill{s=Putran_HitSwing} @target ~onAttack
+  - message{m="<b><gradient:#D009E5:#DE0EBF>BOS</gradient><gradient:#DE0EBF:#DE0EBF>S</gradient></b>&7»
+    <trigger.name> ha sconfitto <b><gradient:#B01020:#FF4D6A>ᴘᴜᴛʀᴀɴ</b>&7"} @PlayersInWorld
+    ~onDeath
+  Drops:
+  - cmd{command="crate give <trigger.name> putran 1"} 1 1
+  - cmd{command="mmocore admin exp give <trigger.name> main 26"} 1 1
+  - Putran_GemDrops

@@ -1,0 +1,60 @@
+Terratron:
+  Type: skeleton
+  Faction: terra
+  Health: 500
+  Damage: 24
+  BossBar:
+    Enabled: true
+    Title: '<b><gradient:#00FF79:#00FF07> ᴛᴇʀʀᴀᴛʀᴏɴ</b> &7| <caster.hp> &a❤ '
+    Range: 40
+    Color: GREEN
+    Style: NOTCHED_10
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - players
+  
+  Options:
+    MovementSpeed: '0.28'
+    MaxCombatDistance: 64
+    FollowRange: 64
+    KnockbackResistance: 1
+    PreventOtherDrops: true
+    AlwaysShowName: false
+    scale: 1.1
+    Silent: true
+    Invisible: true
+    PreventSunburn: true
+  
+  Skills:
+  - model{mid=am_goblin_boss;save=true} @self ~onSpawn
+  - model{mid=am_goblin_boss;save=true} @self ~onLoad
+  - setstance{s=neutral} @self ~onSpawn
+  - potion{type=FIRE_RESISTANCE;duration=999999;level=0} @self ~onSpawn
+  - attribute{attr=GENERIC_ATTACK_KNOCKBACK;a=0} @self ~onSpawn
+  - setvariable{var=caster.boss_pin;type=LOCATION} @self ~onSpawn
+  - skill{s=Terratronspawn} @self ~onSpawn
+  - skill{s=Boss_Pin} @self ~onTimer:1 ?stance{s=spawning}
+  - skill{s=Terratron_Hold} @self ~onTimer:1 ?variableEquals{var=caster.boss_hold;value=1}
+  - cancelevent{sync=true} @self ~onDamaged ?stance{s=spawning}
+  - skill{s=Terratron_GotHit} @self ~onDamaged
+  - skill{s=Terratron_Random} @target ~onTimer:190 >50%
+  - skill{s=Terratron_Random} @target ~onTimer:160 <50%
+  - skill{s=Terratron_Random} @target ~onTimer:160 =50%
+  - skill{s=Terratron_IdleAura} @self ~onTimer:35
+  - skill{s=Terratron_HitSwing} @target ~onAttack
+  - message{m="<b><gradient:#D009E5:#DE0EBF>BOS</gradient><gradient:#DE0EBF:#DE0EBF>S</gradient></b>&7»
+    <trigger.name> ha sconfitto <b><gradient:#00D96B:#00E600>ᴛᴇʀʀᴀᴛʀᴏɴ</b>&7"} @PlayersInWorld
+    ~onDeath
+  
+  Drops:
+  - cmd{command="crate give <trigger.name> terratron 1"} 1 1
+  - cmd{command="mmocore admin exp give <trigger.name> main 5"} 1 1
+  - cmd{command="mmoitems give PORTALE PORTALE_ARENA_GEOCRON <trigger.name> 1"}
+    1 0.3
+  - cmd{command="crate give <trigger.name> talassa 1"} 1 0.01
+

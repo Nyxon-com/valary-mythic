@@ -1,0 +1,274 @@
+# FX combat Putran (HitSwing / GotHit / IdleAura / SkillTell)
+# --- PUTRAN (#B01020 / #FF4D6A) ---
+# Centro arena Putran_boss: blocco x=0 y=64 z=0 (pavimento) -> in piedi a y=65
+# (world implicito = mondo del caster, istanze clonate).
+Putran_HitSwing:
+  Skills:
+  - sound{s=entity.player.attack.sweep;volume=1.0;pitch=0.45} @target
+  - sound{s=entity.wither_skeleton.hurt;volume=0.6;pitch=0.9} @target
+  - skill{s=Putran_Swing} @self
+  - particle{p=crit;a=10;hs=0.35;vs=0.25;y=1.2} @target
+  - particle{p=reddust;c=#B01020;a=16;hs=0.5;vs=0.25;s=1.15;y=1.2} @target
+
+Putran_Swing:
+  Skills:
+  - particle{p=reddust;c=#B01020;a=4;hs=0.05;vs=0.05} @forward{f=0.7;rot=0;uo=2.15;lockpitch=true}
+  - particle{p=reddust;c=#FF4D6A;a=4;hs=0.05;vs=0.05} @forward{f=1.25;rot=0;uo=1.85;lockpitch=true}
+  - particle{p=reddust;c=#B01020;a=5;hs=0.05;vs=0.05} @forward{f=1.7;rot=0;uo=1.25;lockpitch=true}
+  - particle{p=reddust;c=#FF4D6A;a=4;hs=0.05;vs=0.05} @forward{f=1.25;rot=0;uo=0.7;lockpitch=true}
+  - particle{p=reddust;c=#B01020;a=4;hs=0.05;vs=0.05} @forward{f=0.7;rot=0;uo=0.3;lockpitch=true}
+
+Putran_GotHit:
+  Skills:
+  - sound{s=entity.skeleton.hurt;volume=0.55;pitch=0.7} @self
+  - sound{s=block.nether_wart.break;volume=0.5;pitch=0.9} @self
+  - particle{p=reddust;c=#B01020;a=14;hs=0.5;vs=0.6;s=1.15;y=1.4} @self
+  - particle{p=reddust;c=#FF4D6A;a=8;hs=0.35;vs=0.45;s=0.95;y=1.2} @self
+  - particle{p=crit;a=6;hs=0.35;vs=0.4;y=1.5} @self
+
+Putran_IdleAura:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - particlering{particle=reddust;c=#B01020;amount=2;radius=1.8;points=24;y=0.14} @self
+  - particle{p=reddust;c=#FF4D6A;a=3;hs=0.35;vs=0.25;y=1.2} @self
+  - particle{p=smoke;a=2;hs=0.25;vs=0.2;y=1.4} @self
+
+Putran_SkillTell:
+  Skills:
+  - sound{s=entity.wither_skeleton.ambient;volume=1.0;pitch=0.6} @self
+  - sound{s=block.beacon.activate;volume=0.85;pitch=0.7} @self
+  - particlering{particle=reddust;c=#FF4D6A;amount=6;radius=2.2;points=34;y=0.15} @self
+  - particleorbital{particle=reddust;c=#B01020;amount=4;r=1.8;points=16;t=20;i=1;vy=26;oy=1.4} @self
+
+# Intro "Risveglio Cremisi" (~3.5s = 70 tick). Distinta dagli altri boss:
+#  0-36  anelli rossi che CONVERGONO da r=7 a r=1 + colonna cremisi sul boss
+#  36-52 anelli che SALGONO lungo il corpo (spirale) + orbita rossa
+#  52    4 fulmini finti a croce (nessun danno) + tuono
+#  52-60 implosione (sfere che si stringono)
+#  62    ONDA D'URTO rossa che si espande fino a r=9, spinta leggera (r=6, nessun danno), titolo ai vicini
+#  70    AI riattivata, combattimento.
+# Durante l'intro: niente AI (setAI false) e invulnerabile (stance spawning -> cancelevent su ~onDamaged).
+Putranspawn:
+  Skills:
+  - setstance{s=spawning} @self
+  - setAI{ai=false} @self
+  - skill{s=Putran_Still} @self
+  - sound{s=block.respawn_anchor.charge;volume=1.4;pitch=0.5} @self
+  - sound{s=block.beacon.activate;volume=1.2;pitch=0.5} @self
+  - particle{p=smoke;a=40;hs=1.2;vs=0.1;y=0.1} @self
+  # --- anelli che convergono
+  - particlering{particle=reddust;c=#5A0008;amount=2;radius=7;points=60;y=0.2} @self
+  - particle{p=reddust;c=#B01020;a=25;hs=0.15;vs=1.4;s=1.2;y=1.4} @self
+  - delay 6
+  - particlering{particle=reddust;c=#8B0000;amount=2;radius=6;points=54;y=0.2} @self
+  - delay 6
+  - particlering{particle=reddust;c=#B01020;amount=2;radius=5;points=48;y=0.2} @self
+  - particle{p=reddust;c=#B01020;a=25;hs=0.15;vs=1.4;s=1.2;y=1.4} @self
+  - sound{s=block.respawn_anchor.charge;volume=1.2;pitch=0.8} @self
+  - delay 6
+  - particlering{particle=reddust;c=#D0102A;amount=2;radius=4;points=40;y=0.2} @self
+  - delay 6
+  - particlering{particle=reddust;c=#FF1A1A;amount=3;radius=3;points=32;y=0.2} @self
+  - particle{p=reddust;c=#FF4D6A;a=30;hs=0.15;vs=1.4;s=1.2;y=1.4} @self
+  - delay 6
+  - particlering{particle=reddust;c=#FF4D6A;amount=3;radius=2;points=24;y=0.2} @self
+  - sound{s=block.respawn_anchor.charge;volume=1.2;pitch=1.1} @self
+  - delay 6
+  - particlering{particle=reddust;c=#FF4D6A;amount=4;radius=1;points=16;y=0.2} @self
+  # --- spirale che sale lungo il corpo
+  - particleorbital{particle=reddust;c=#FF1A1A;amount=3;r=1.4;points=16;t=16;i=1;vy=30;oy=1.6} @self
+  - sound{s=block.beacon.power_select;volume=1.2;pitch=0.6} @self
+  - particlering{particle=reddust;c=#8B0000;amount=2;radius=1.3;points=20;y=0.3} @self
+  - delay 2
+  - particlering{particle=reddust;c=#B01020;amount=2;radius=1.25;points=20;y=0.8} @self
+  - delay 2
+  - particlering{particle=reddust;c=#D0102A;amount=2;radius=1.2;points=20;y=1.3} @self
+  - delay 2
+  - particlering{particle=reddust;c=#FF1A1A;amount=2;radius=1.15;points=20;y=1.8} @self
+  - sound{s=block.beacon.power_select;volume=1.2;pitch=0.9} @self
+  - delay 2
+  - particlering{particle=reddust;c=#FF4D6A;amount=2;radius=1.1;points=20;y=2.3} @self
+  - delay 2
+  - particlering{particle=reddust;c=#FF4D6A;amount=2;radius=1.0;points=20;y=2.8} @self
+  - delay 2
+  - particlering{particle=reddust;c=#FF8095;amount=2;radius=0.9;points=18;y=3.3} @self
+  - sound{s=block.beacon.power_select;volume=1.2;pitch=1.3} @self
+  - delay 2
+  - particlering{particle=reddust;c=#FFFFFF;amount=2;radius=0.7;points=14;y=3.8} @self
+  - delay 2
+  # --- fulmini a croce (finti, nessun danno)
+  - fakelightning @Ring{radius=4;points=4}
+  - sound{s=entity.lightning_bolt.thunder;volume=1.5;pitch=0.6} @self
+  - sound{s=entity.wither.ambient;volume=0.8;pitch=0.5} @self
+  # --- implosione
+  - particlesphere{particle=reddust;c=#8B0000;amount=90;radius=2.6;y=1.2} @self
+  - delay 3
+  - particlesphere{particle=reddust;c=#B01020;amount=70;radius=1.8;y=1.2} @self
+  - delay 3
+  - particlesphere{particle=reddust;c=#FF4D6A;amount=50;radius=1.0;y=1.2} @self
+  - sound{s=block.conduit.activate;volume=1.3;pitch=0.6} @self
+  - delay 4
+  # --- onda d'urto rossa
+  - sound{s=entity.generic.explode;volume=1.6;pitch=0.6} @self
+  - sound{s=entity.wither.spawn;volume=0.7;pitch=1.5} @self
+  - particle{p=explosion;a=3;hs=0.6;vs=0.3;y=0.8} @self
+  - particle{p=lava;a=20;hs=1.2;vs=0.4;y=0.5} @self
+  - throw{velocity=6;velocityY=1.5} @PlayersInRadius{r=6}
+  - sendtitle{title="<b><gradient:#B01020:#FF4D6A>ᴘᴜᴛʀᴀɴ</gradient></b>";subtitle="&7ɪʟ ᴄʀᴇᴍɪꜱɪ ꜱɪ ʀɪꜱᴠᴇɢʟɪᴀ";duration=50;fadein=5;fadeout=15} @PlayersInRadius{r=48}
+  - particlering{particle=reddust;c=#FFFFFF;amount=2;radius=1;points=16;y=0.2} @self
+  - delay 1
+  - particlering{particle=reddust;c=#FF4D6A;amount=2;radius=2.5;points=32;y=0.2} @self
+  - delay 1
+  - particlering{particle=reddust;c=#FF1A1A;amount=2;radius=4;points=48;y=0.2} @self
+  - delay 1
+  - particlering{particle=reddust;c=#D0102A;amount=2;radius=5.5;points=60;y=0.2} @self
+  - delay 1
+  - particlering{particle=reddust;c=#B01020;amount=2;radius=7;points=72;y=0.2} @self
+  - delay 1
+  - particlering{particle=reddust;c=#8B0000;amount=2;radius=8.5;points=84;y=0.2} @self
+  - delay 3
+  - setAI{ai=true} @self
+  - setstance{s=neutral} @self
+
+Putran_Random:
+  Conditions:
+  - stance{s=neutral}
+  - healthpercent{p=<98%} true
+  Skills:
+  - skill{s=Putran_SkillTell} @self
+  - skill{s=Putran_Raggi} @target
+
+# =============================================================================
+# RAGGI. 2 cicli. In ogni ciclo:
+#  - 3 raggi VERDI (v=3, ~18 blocchi in 6s): toccateli tutti e 3.
+#  - per tutto il volo dei verdi (120 tick), raffiche di 3 raggi ROSSI veloci ogni
+#    8 tick (15 raffiche = 45 rossi), direzioni random: schivateli. 22 danni, 0.5s di
+#    invulnerabilità ai rossi dopo ogni colpo (marker UNLUCK).
+#  - fine ciclo: se presi meno di 3 verdi -> heal 140.
+# Ciclo ~160 tick (40 avviso+tp, 120 volley), passo 170. Skill totale ~400 tick = 20s.
+# =============================================================================
+Putran_Raggi:
+  Conditions:
+  - stance{s=neutral}
+  Cooldown: 6
+  Skills:
+  - setstance{s=skilling} @self
+  - skill{s=Putran_Tell_Raggi} @self
+  - delay 40
+  - potion{type=SLOW;duration=360;level=99} @self
+  - potion{type=DAMAGE_RESISTANCE;duration=360;level=3} @self
+  # ===== CICLO 1 =====
+  - skill{s=Putran_Ciclo} @self
+  - delay 170
+  # ===== CICLO 2 =====
+  - skill{s=Putran_Ciclo} @self
+  - delay 170
+  # ===== FINE =====
+  - delay 20
+  - potionclear{type=SLOW} @self
+  - potionclear{type=DAMAGE_RESISTANCE} @self
+  - setstance{s=neutral} @self
+
+# Un ciclo: avviso 30 tick, tp centro, poi verdi + spam rossi per 120 tick, heal check.
+Putran_Ciclo:
+  Skills:
+  - setvariable{var=caster.raggi_hit;type=INTEGER;value=0} @self
+  - sound{s=entity.evoker.prepare_attack;volume=1.2;pitch=1.0} @self
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=60;radius=1.2;y=1} @self
+  - delay 10
+  - sound{s=entity.evoker.prepare_attack;volume=1.2;pitch=1.3} @self
+  - particlesphere{particle=reddust;c=#FF1A1A;amount=80;radius=1.8;y=1} @self
+  - delay 10
+  - sound{s=entity.evoker.prepare_attack;volume=1.3;pitch=1.6} @self
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=60;radius=2.4;y=1} @self
+  - particlesphere{particle=reddust;c=#FF1A1A;amount=80;radius=2.0;y=1} @self
+  - delay 10
+  - teleport{unsafe=true} @Location{x=0.5;y=65;z=0.5}
+  - lightning{damage=0} @self
+  - sound{s=entity.lightning_bolt.thunder;volume=1.5;pitch=1.2} @self
+  - delay 10
+  - sound{s=block.beacon.activate;volume=1.4;pitch=1.6} @self
+  - skill{s=Putran_Raggio_Verde_Shot} @self
+  - skill{s=Putran_Raggio_Verde_Shot} @self
+  - skill{s=Putran_Raggio_Verde_Shot} @self
+  - skill{s=Putran_Raggio_Rosso_Burst;repeat=15;repeatInterval=8} @self
+  - delay 120
+  - skill{s=Putran_Raggio_HealCheck} @self
+
+# Verde: v=3, nessun danno, dura 120 tick (finisce prima dell'heal check).
+Putran_Raggio_Verde_Shot:
+  Skills:
+  - projectile{onTick=Putran_Raggio_Verde_Tick;onHit=Putran_Raggio_Verde_Hit;v=3;i=1;g=0;hR=1.2;vR=1.2;hp=true;hnp=false;mr=48;md=120;syo=1.2;sfo=0.2;hO=<random.0to359>;stopAtBlock=false;requireLineOfSight=false;highAccuracyMode=false} @Forward{f=28;yo=0.2;lockpitch=true}
+
+# Raffica rossa: 3 raggi veloci in direzioni random.
+Putran_Raggio_Rosso_Burst:
+  Skills:
+  - sound{s=entity.blaze.shoot;volume=1.0;pitch=1.4} @self
+  - skill{s=Putran_Raggio_Rosso_Shot} @self
+  - skill{s=Putran_Raggio_Rosso_Shot} @self
+  - skill{s=Putran_Raggio_Rosso_Shot} @self
+
+Putran_Raggio_Rosso_Shot:
+  Skills:
+  - projectile{onTick=Putran_Raggio_Rosso_Tick;onHit=Putran_Raggio_Rosso_Hit;v=7;i=1;g=0;hR=0.9;vR=1.0;hp=true;hnp=false;mr=40;md=60;syo=1.2;sfo=0.2;hO=<random.0to359>;stopAtBlock=false;requireLineOfSight=false;highAccuracyMode=false} @Forward{f=28;yo=0.2;lockpitch=true}
+
+# Danno solo se il player non ha il marker (0.5s di invulnerabilità ai rossi).
+# Niente targeter: le mechanic ereditano il player colpito dal proiettile. @target sarebbe il bersaglio del boss.
+Putran_Raggio_Rosso_Hit:
+  TargetConditions:
+  - hasPotionEffect{type=UNLUCK} false
+  Skills:
+  - potion{type=UNLUCK;duration=10;level=0;hasParticles=false;hasIcon=false}
+  - damage{amount=32;ignorearmor=true}
+  - sound{s=entity.generic.explode;volume=1.0;pitch=1.3}
+  - particlesphere{particle=reddust;c=#FF1A1A;amount=60;radius=1.2;y=1}
+
+Putran_Raggio_Verde_Tick:
+  Skills:
+  - particle{p=reddust;c=#4AFF5C;a=6;hs=0.08;vs=0.08} @origin
+  - particle{p=reddust;c=#00FF79;a=3;hs=0.05;vs=0.05} @origin
+
+Putran_Raggio_Verde_Hit:
+  Skills:
+  - variableadd{var=caster.raggi_hit;amount=1} @self
+  - sound{s=block.amethyst_block.break;volume=1.0;pitch=1.4}
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=45;radius=1.0;y=1}
+
+Putran_Raggio_Rosso_Tick:
+  Skills:
+  - particle{p=reddust;c=#FF1A1A;a=6;hs=0.08;vs=0.08} @origin
+  - particle{p=reddust;c=#8B0000;a=3;hs=0.05;vs=0.05} @origin
+
+Putran_Raggio_HealCheck:
+  Conditions:
+  - variableInRange{var=caster.raggi_hit;range=0to2}
+  Skills:
+  - sound{s=block.beacon.power_select;volume=1.3;pitch=1.2} @self
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=100;radius=1.8;y=1} @self
+  - particle{p=totem;a=18;hs=0.4;vs=0.4;y=1} @self
+  - heal{amount=140} @self
+
+Putran_Tell_Raggi:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=block.beacon.ambient;volume=1.4;pitch=1.6} @self
+  - sound{s=entity.evoker.prepare_summon;volume=1.1;pitch=1.3;delay=20} @self
+  - particlering{particle=reddust;c=#4AFF5C;amount=4;radius=1.8;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#FF1A1A;amount=3;r=1.3;points=16;t=40;i=1;vy=24;oy=1.3} @self
+  - particle{p=totem;a=14;hs=0.8;vs=0.5;y=1.2;repeat=4;repeatInterval=10} @self
+
+Putran_Hold:
+  Skills:
+  - setAI{ai=false} @self
+  - velocity{mode=SET;velocityx=0;velocityy=0;velocityz=0} @self
+
+Putran_Still:
+  Skills:
+  - setvariable{var=caster.boss_hold;type=INTEGER;value=1} @self
+  - skill{s=Putran_Hold} @self
+
+Putran_Move:
+  Skills:
+  - setvariable{var=caster.boss_hold;type=INTEGER;value=0} @self
+  - setAI{ai=true} @self

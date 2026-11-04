@@ -1,0 +1,65 @@
+Geocron:
+  Type: SKELETON
+  Faction: terra
+  Health: '700'
+  Damage: '27'
+  BossBar:
+    Enabled: true
+    Title: '<b><gradient:#00D96B:#00E600> ɢᴇᴏᴄʀᴏɴ</b> &7| <caster.hp> &a❤ '
+    Range: 40
+    Color: GREEN
+    Style: NOTCHED_10
+  
+  KillMessages: []
+  
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - players
+  
+  Options:
+    MovementSpeed: '0.30'
+    MaxCombatDistance: 64
+    FollowRange: 64
+    KnockbackResistance: 1
+    PreventOtherDrops: true
+    AlwaysShowName: false
+    scale: 1.15
+    Silent: true
+    Invisible: true
+    PreventSunburn: true
+  
+  Skills:
+  - model{mid=bl_frankie;save=true} @self ~onSpawn
+  - model{mid=bl_frankie;save=true} @self ~onLoad
+  - setstance{s=neutral} @self ~onSpawn
+  - potion{type=FIRE_RESISTANCE;duration=999999;level=0} @self ~onSpawn
+  - attribute{attr=GENERIC_ATTACK_KNOCKBACK;a=0} @self ~onSpawn
+  - setvariable{var=caster.boss_pin;type=LOCATION} @self ~onSpawn
+  - skill{s=Geocronspawn} @self ~onSpawn
+  - skill{s=Boss_Pin} @self ~onTimer:1 ?stance{s=spawning}
+  - skill{s=Geocron_Hold} @self ~onTimer:1 ?variableEquals{var=caster.boss_hold;value=1}
+  - cancelevent{sync=true} @self ~onDamaged ?stance{s=spawning}
+  - skill{s=Geocron_GotHit} @self ~onDamaged
+  - skill{s=Geocron_Random} @self ~onTimer:190 >50%
+  - skill{s=Geocron_Random} @self ~onTimer:160 <50%
+  - skill{s=Geocron_Random} @self ~onTimer:160 =50%
+  - skill{s=Geocron_IdleAura} @self ~onTimer:35
+  - skill{s=Geocron_HitSwing} @target ~onAttack
+  - message{m="<b><gradient:#D009E5:#DE0EBF>BOS</gradient><gradient:#DE0EBF:#DE0EBF>S</gradient></b>&7»
+    <trigger.name> ha sconfitto <b><gradient:#00D96B:#00E600>ɢᴇᴏᴄʀᴏɴ</b>&7"} @PlayersInWorld
+    ~onDeath
+  
+  Drops:
+  - cmd{command="crate give <trigger.name> geocron 1"} 1 1
+  - cmd{command="mmocore admin exp give <trigger.name> main 8"} 1 1
+  - cmd{command="mmoitems give PORTALE PORTALE_ARENA_SYLVARON <trigger.name> 1"}
+    1 0.3
+  - cmd{command="mmoitems give GEM_STONE AMETISTA0 <trigger.name> 1"} 1 0.08
+  - cmd{command="mmoitems give GEM_STONE DIASPRO0 <trigger.name> 1"} 1 0.08
+  - cmd{command="crate give <trigger.name> talassa 1"} 1 0.01
+

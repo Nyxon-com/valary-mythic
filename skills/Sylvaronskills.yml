@@ -1,0 +1,439 @@
+# FX combat Sylvaron (HitSwing / GotHit / IdleAura / SkillTell)
+# --- SYLVARON (#4AFF5C / #00FF07) ---
+Sylvaron_HitSwing:
+  Skills:
+  - sound{s=entity.player.attack.sweep;volume=1.0;pitch=0.7} @target
+  - sound{s=block.azalea.leaves.hit;volume=0.75;pitch=0.9} @target
+  - sound{s=block.grass.hit;volume=0.55;pitch=1.05} @target
+  - skill{s=Sylvaron_Swing} @self
+  - particle{p=crit;a=10;hs=0.35;vs=0.25;y=1.2} @target
+  - particle{p=reddust;c=#4AFF5C;a=16;hs=0.5;vs=0.25;s=1.15;y=1.15} @target
+  - particle{p=block;m=flowering_azalea_leaves;a=10;hs=0.4;vs=0.25;y=1.0} @target
+
+Sylvaron_Swing:
+  Skills:
+  - particle{p=reddust;c=#4AFF5C;a=4;hs=0.05;vs=0.05} @forward{f=0.7;rot=0;uo=2.15;lockpitch=true}
+  - particle{p=reddust;c=#00FF07;a=4;hs=0.05;vs=0.05} @forward{f=1.25;rot=0;uo=1.85;lockpitch=true}
+  - particle{p=reddust;c=#4AFF5C;a=5;hs=0.05;vs=0.05} @forward{f=1.7;rot=0;uo=1.25;lockpitch=true}
+  - particle{p=reddust;c=#00FF07;a=4;hs=0.05;vs=0.05} @forward{f=1.25;rot=0;uo=0.7;lockpitch=true}
+  - particle{p=reddust;c=#4AFF5C;a=4;hs=0.05;vs=0.05} @forward{f=0.7;rot=0;uo=0.3;lockpitch=true}
+
+Sylvaron_GotHit:
+  Skills:
+  - sound{s=entity.iron_golem.damage;volume=0.5;pitch=1.35} @self
+  - sound{s=block.azalea.leaves.hit;volume=0.55;pitch=1.2} @self
+  - particle{p=reddust;c=#4AFF5C;a=14;hs=0.5;vs=0.55;s=1.15;y=1.35} @self
+  - particle{p=reddust;c=#00FF07;a=8;hs=0.3;vs=0.4;s=0.95;y=1.2} @self
+  - particle{p=crit;a=8;hs=0.4;vs=0.45;y=1.45} @self
+  - particle{p=happyVillager;a=5;hs=0.35;vs=0.3;y=1.3} @self
+  - particlering{particle=reddust;c=#4AFF5C;amount=2;radius=0.85;points=14;y=1.3} @self
+
+Sylvaron_IdleAura:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - particlering{particle=reddust;c=#4AFF5C;amount=2;radius=1.55;points=22;y=0.12} @self
+  - particle{p=happyVillager;a=4;hs=0.4;vs=0.3;y=1.2} @self
+  - particle{p=block;m=azalea_leaves;a=3;hs=0.25;vs=0.2;y=0.9} @self
+
+Sylvaron_SkillTell:
+  Skills:
+  - sound{s=entity.ravager.roar;volume=0.65;pitch=1.4} @self
+  - sound{s=block.beacon.activate;volume=0.8;pitch=1.5} @self
+  - particlering{particle=reddust;c=#4AFF5C;amount=6;radius=2.0;points=32;y=0.15} @self
+  - particleorbital{particle=reddust;c=#00FF07;amount=4;r=1.6;points=16;t=20;i=1;vy=28;oy=1.3} @self
+
+# =============================================================================
+# Sylvaron – Skill 1 + spawn. Tutto in un blocco, niente FX split.
+# Sphere: slow sul tank, 5 sfere 3D, più vicino = più danno, pull se dentro.
+# =============================================================================
+
+Sylvaron_Random:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - skill{s=Sylvaron_SkillTell} @self
+  - randomskill{s=bigEarthsphere,Sylvaron_Sprouts,Sylvaron_Puddles,Sylvaron_Turrets} @self
+
+
+Sylvaronspawn:
+  Skills:
+  - setstance{s=spawning} @self
+  - skill{s=Sylvaron_Still} @self
+  - potion{type=SLOW;duration=40;level=99} @self
+  - potion{type=WEAKNESS;duration=40;level=99} @self
+  - potion{type=DAMAGE_RESISTANCE;duration=40;level=99} @self
+
+  - sound{s=block.grass.break;volume=1.6;pitch=0.5} @self
+  - sound{s=block.azalea.leaves.break;volume=1.1;pitch=0.7} @self
+  - particleorbital{particle=reddust;c=#4AFF5C;amount=6;r=1.8;points=28;t=50;i=1;vy=22;oy=1.1} @self
+  - particleorbital{particle=reddust;c=#00FF07;amount=5;r=2.8;points=22;t=50;i=1;vy=14;reversed=true;oy=1.4} @self
+  - particlering{particle=reddust;c=#1caf2f;amount=6;radius=2.2;points=48;y=0.15} @self
+  - particle{p=block;m=moss_block;a=70;hs=0.8;vs=0.35;y=0.2} @self
+  - particle{p=block;m=flowering_azalea_leaves;a=40;hs=0.7;vs=0.5;y=0.9} @self
+
+  - delay 20
+  - sound{s=block.azalea.break;volume=1.6;pitch=0.65} @self
+  - particlering{particle=reddust;c=#4AFF5C;amount=7;radius=3.2;points=56;y=0.2} @self
+  - particlering{particle=reddust;c=#1caf2f;amount=5;radius=2.2;points=40;y=1.0} @self
+  - particle{p=happyVillager;a=55;hs=1.0;vs=0.55;y=0.9} @self
+  - particle{p=totem;a=35;hs=0.6;vs=0.45;y=1.1} @self
+  - particle{p=block;m=moss_block;a=50;hs=1.0;vs=0.35;y=0.15} @self
+
+  - delay 20
+  - sound{s=block.rooted_dirt.break;volume=1.8;pitch=0.55} @self
+  - sound{s=block.grass.break;volume=1.2;pitch=0.8} @self
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=280;radius=2.2;y=1} @self
+  - particlesphere{particle=reddust;c=#1caf2f;amount=140;radius=1.4;y=1} @self
+  - particlering{particle=reddust;c=#00FF07;amount=8;radius=2.4;points=56;y=1.0} @self
+  - particle{p=totem;a=50;hs=0.9;vs=0.7;y=1.1} @self
+  - particle{p=happyVillager;a=40;hs=0.8;vs=0.5;y=0.8} @self
+  - fakelightning{l=false} @self
+  - particle{p=block;m=moss_block;a=80;hs=1.1;vs=0.4;y=0.2} @self
+  - skill{s=Sylvaron_Move} @self
+  - setstance{s=neutral} @self
+
+
+bigEarthsphere:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - setstance{s=skilling} @self
+  - skill{s=Sylvaron_Tell_Sphere} @self
+  - delay 40
+  - potion{type=SLOW;duration=160;level=99} @self
+  - potion{type=DAMAGE_RESISTANCE;duration=160;level=2} @self
+
+  # --- windup (orbital resta per tutta la skill) ---
+  - sound{s=entity.ravager.roar;volume=0.75;pitch=1.25} @self
+  - sound{s=block.rooted_dirt.break;volume=1.5;pitch=0.5} @self
+  - particleorbital{particle=reddust;c=#4AFF5C;amount=6;r=2.0;points=28;t=150;i=1;vy=20;oy=1.15} @self
+  - particleorbital{particle=reddust;c=#00FF07;amount=5;r=3.1;points=24;t=150;i=1;vy=12;reversed=true;oy=1.45} @self
+  - particlering{particle=reddust;c=#1caf2f;amount=6;radius=2.4;points=48;y=0.15} @self
+  - particle{p=block;m=moss_block;a=55;hs=0.7;vs=0.35;y=0.2} @self
+  - particle{p=block;m=flowering_azalea_leaves;a=30;hs=0.5;vs=0.4;y=0.9} @self
+  - delay 20
+
+  # --- sfera r=3 ---
+  - sound{s=block.azalea.break;volume=1.2;pitch=0.8} @self
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=280;radius=3;y=1} @self
+  - particlesphere{particle=reddust;c=#1caf2f;amount=120;radius=1.6;y=1} @self
+  - particlering{particle=reddust;c=#00FF07;amount=6;radius=3;points=48;y=1.0} @self
+  - particle{p=block;m=moss_block;a=45;hs=0.9;vs=0.35;y=0.2} @self
+  - particle{p=totem;a=18;hs=0.5;vs=0.4;y=1} @self
+  - pull{velocity=5} @PIR{r=3}
+  - delay 10
+  - damage{amount=12;ignorearmor=false;pkb=true} @PIR{r=3}
+  - damage{amount=10;ignorearmor=false;pkb=true} @PIR{r=1.4}
+  - delay 12
+
+  # --- sfera r=5 ---
+  - sound{s=block.azalea.break;volume=1.25;pitch=0.72} @self
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=400;radius=5;y=1} @self
+  - particlesphere{particle=reddust;c=#1caf2f;amount=160;radius=2.4;y=1} @self
+  - particlering{particle=reddust;c=#00FF07;amount=7;radius=5;points=56;y=1.0} @self
+  - particle{p=block;m=moss_block;a=55;hs=1.2;vs=0.4;y=0.2} @self
+  - particle{p=happyVillager;a=28;hs=0.8;vs=0.45;y=0.9} @self
+  - pull{velocity=2.4} @PIR{r=5}
+  - delay 10
+  - damage{amount=14;ignorearmor=false;pkb=true} @PIR{r=5}
+  - damage{amount=12;ignorearmor=false;pkb=true} @PIR{r=2.2}
+  - delay 12
+
+  # --- sfera r=7 ---
+  - sound{s=block.grass.break;volume=1.35;pitch=0.62} @self
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=520;radius=7;y=1} @self
+  - particlesphere{particle=reddust;c=#1caf2f;amount=200;radius=3.2;y=1} @self
+  - particlering{particle=reddust;c=#00FF07;amount=7;radius=7;points=64;y=1.0} @self
+  - particle{p=block;m=moss_block;a=65;hs=1.5;vs=0.45;y=0.2} @self
+  - particle{p=block;m=flowering_azalea_leaves;a=35;hs=1.2;vs=0.5;y=0.8} @self
+  - particle{p=totem;a=24;hs=0.9;vs=0.5;y=1} @self
+  - pull{velocity=5.5} @PIR{r=7}
+  - delay 10
+  - damage{amount=15;ignorearmor=false;pkb=true} @PIR{r=7}
+  - damage{amount=12;ignorearmor=false;pkb=true} @PIR{r=3}
+  - delay 12
+
+  # --- sfera r=9 ---
+  - sound{s=block.rooted_dirt.break;volume=1.4;pitch=0.55} @self
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=640;radius=9;y=1} @self
+  - particlesphere{particle=reddust;c=#1caf2f;amount=240;radius=4.2;y=1} @self
+  - particlering{particle=reddust;c=#00FF07;amount=8;radius=9;points=72;y=1.0} @self
+  - particle{p=block;m=moss_block;a=75;hs=1.8;vs=0.5;y=0.2} @self
+  - particle{p=totem;a=32;hs=1.2;vs=0.55;y=1} @self
+  - particle{p=happyVillager;a=35;hs=1.3;vs=0.5;y=0.9} @self
+  - pull{velocity=6} @PIR{r=9}
+  - delay 10
+  - damage{amount=15;ignorearmor=false;pkb=true} @PIR{r=9}
+  - damage{amount=14;ignorearmor=false;pkb=true} @PIR{r=4}
+  - delay 12
+
+  # --- sfera r=11 ---
+  - sound{s=entity.iron_golem.attack;volume=1.35;pitch=0.6} @self
+  - sound{s=block.rooted_dirt.break;volume=1.5;pitch=0.45} @self
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=780;radius=11;y=1} @self
+  - particlesphere{particle=reddust;c=#00FF07;amount=280;radius=5.2;y=1} @self
+  - particlering{particle=reddust;c=#00FF07;amount=8;radius=11;points=80;y=1.0} @self
+  - particlering{particle=reddust;c=#4AFF5C;amount=6;radius=8;points=64;y=1.6} @self
+  - particle{p=block;m=moss_block;a=90;hs=2.1;vs=0.55;y=0.2} @self
+  - particle{p=totem;a=45;hs=1.6;vs=0.7;y=1.1} @self
+  - particle{p=happyVillager;a=40;hs=1.5;vs=0.55;y=0.9} @self
+  - pull{velocity=6.5} @PIR{r=11}
+  - delay 10
+  - damage{amount=17;ignorearmor=false;pkb=true} @PIR{r=11}
+  - damage{amount=14;ignorearmor=false;pkb=true} @PIR{r=4.8}
+  - delay 100
+  - setstance{s=neutral} @self
+
+
+# =============================================================================
+# Skill 2 – 4 germogli. Ogni minion pesca 1 di 3 slot (4 lati = mai stessa pos).
+# Uccidili entro 210 tick (10.5s), altrimenti ciascuno vivo cura il boss di 80.
+# Invuln: cancelevent in-line su ~onDamaged + caster.syl_shield (wiki Cancelling Events).
+# Location senza world = mondo del caster.
+# =============================================================================
+
+Sylvaron_Cleanup:
+  Skills:
+  - setvariable{var=caster.syl_shield;value=0;type=INTEGER} @self
+  - remove @MobsInRadius{r=80;types=SylvaronSprout}
+  - remove @MobsInRadius{r=80;types=SylvaronPuddle}
+  - remove @MobsInRadius{r=80;types=SylvaronTurretN}
+  - remove @MobsInRadius{r=80;types=SylvaronTurretS}
+
+Sylvaron_Sprouts:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - setstance{s=skilling} @self
+  - skill{s=Sylvaron_Tell_Sprouts} @self
+  - delay 40
+  - setvariable{var=caster.syl_shield;value=1;type=INTEGER} @self
+  - potion{type=SLOW;duration=260;level=4} @self
+  - sound{s=block.beacon.activate;volume=1.3;pitch=0.7} @self
+  - sound{s=block.rooted_dirt.break;volume=1.4;pitch=0.5} @self
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=160;radius=2;y=1} @self
+  - randomskill{s=Sylvaron_SproutN1,Sylvaron_SproutN2,Sylvaron_SproutN3} @self
+  - randomskill{s=Sylvaron_SproutE1,Sylvaron_SproutE2,Sylvaron_SproutE3} @self
+  - randomskill{s=Sylvaron_SproutS1,Sylvaron_SproutS2,Sylvaron_SproutS3} @self
+  - randomskill{s=Sylvaron_SproutW1,Sylvaron_SproutW2,Sylvaron_SproutW3} @self
+  - delay 210
+  - skill{s=Sylvaron_Sprout_Harvest} @self
+  - setvariable{var=caster.syl_shield;value=0;type=INTEGER} @self
+  - delay 40
+  - setstance{s=neutral} @self
+
+# Nord
+Sylvaron_SproutN1:
+  Skills:
+  - summon{type=SylvaronSprout;amount=1;radius=0} @Location{x=23.5;y=86;z=47.5}
+Sylvaron_SproutN2:
+  Skills:
+  - summon{type=SylvaronSprout;amount=1;radius=0} @Location{x=35.5;y=86;z=47.5}
+Sylvaron_SproutN3:
+  Skills:
+  - summon{type=SylvaronSprout;amount=1;radius=0} @Location{x=42.7;y=86;z=43.57}
+
+# Est
+Sylvaron_SproutE1:
+  Skills:
+  - summon{type=SylvaronSprout;amount=1;radius=0} @Location{x=47.7;y=86;z=35.6}
+Sylvaron_SproutE2:
+  Skills:
+  - summon{type=SylvaronSprout;amount=1;radius=0} @Location{x=47.5;y=86;z=23.4}
+Sylvaron_SproutE3:
+  Skills:
+  - summon{type=SylvaronSprout;amount=1;radius=0} @Location{x=43.3;y=86;z=16.3}
+
+# Sud
+Sylvaron_SproutS1:
+  Skills:
+  - summon{type=SylvaronSprout;amount=1;radius=0} @Location{x=35.4;y=86;z=11.35}
+Sylvaron_SproutS2:
+  Skills:
+  - summon{type=SylvaronSprout;amount=1;radius=0} @Location{x=23.4;y=86;z=11.3}
+Sylvaron_SproutS3:
+  Skills:
+  - summon{type=SylvaronSprout;amount=1;radius=0} @Location{x=16.3;y=86;z=15.3}
+
+# Ovest
+Sylvaron_SproutW1:
+  Skills:
+  - summon{type=SylvaronSprout;amount=1;radius=0} @Location{x=11.3;y=86;z=23.5}
+Sylvaron_SproutW2:
+  Skills:
+  - summon{type=SylvaronSprout;amount=1;radius=0} @Location{x=11.3;y=86;z=35.3}
+Sylvaron_SproutW3:
+  Skills:
+  - summon{type=SylvaronSprout;amount=1;radius=0} @Location{x=15.4;y=86;z=42.7}
+
+# Harvest: 80 HP per germoglio ancora vivo. Solo heal (wiki), niente percent.
+Sylvaron_Sprout_Harvest:
+  Skills:
+  - sound{s=block.beacon.power_select;volume=1.3;pitch=1.1} @self ?mobsInRadius{types=SylvaronSprout;amount=1to4;r=80}
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=160;radius=2;y=1} @self ?mobsInRadius{types=SylvaronSprout;amount=1to4;r=80}
+  - particle{p=totem;a=30;hs=0.6;vs=0.5;y=1} @self ?mobsInRadius{types=SylvaronSprout;amount=1to4;r=80}
+  - heal{amount=80} @self ?mobsInRadius{types=SylvaronSprout;amount=1to4;r=80}
+  - heal{amount=80} @self ?mobsInRadius{types=SylvaronSprout;amount=2to4;r=80}
+  - heal{amount=80} @self ?mobsInRadius{types=SylvaronSprout;amount=3to4;r=80}
+  - heal{amount=80} @self ?mobsInRadius{types=SylvaronSprout;amount=4;r=80}
+  - remove @MobsInRadius{r=80;types=SylvaronSprout}
+
+Sylvaron_Sprout_Pulse:
+  Skills:
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=50;radius=1.15;y=0.8} @self
+
+Sylvaron_Sprout_Pop:
+  Skills:
+  - sound{s=block.azalea.break;volume=1.1;pitch=0.9} @self
+  - particle{p=reddust;c=#4AFF5C;a=18;hs=0.35;vs=0.3;y=0.6} @self
+
+
+# =============================================================================
+# Skill 3 – TP 29 71 29, 4 ondate di cerchi.
+# RLNT è META: prima @PIR, poi @RandomLocationsNearTargets (wiki).
+# onsurface=false: in arena custom la surface check falliva in silenzio.
+# https://wiki.mythiccraft.io/mythicmobs/skills/targeters/randomlocationsneartargets
+# =============================================================================
+Sylvaron_Puddles:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - setstance{s=skilling} @self
+  - skill{s=Sylvaron_Tell_Puddles} @self
+  - delay 40
+  - potion{type=SLOW;duration=200;level=99} @self
+  - potion{type=DAMAGE_RESISTANCE;duration=200;level=2} @self
+  - sound{s=entity.enderman.teleport;volume=1.2;pitch=0.7} @self
+  - teleport{unsafe=true} @Location{x=29;y=71;z=29}
+  - skill{s=Sylvaron_Still} @self
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=120;radius=1.8;y=1} @self
+  - delay 8
+  - skill{s=Sylvaron_Puddle_Wave} @PIR{r=40}
+  - delay 36
+  - skill{s=Sylvaron_Puddle_Wave} @PIR{r=40}
+  - delay 36
+  - skill{s=Sylvaron_Puddle_Wave} @PIR{r=40}
+  - delay 36
+  - skill{s=Sylvaron_Puddle_Wave} @PIR{r=40}
+  - delay 40
+  - skill{s=Sylvaron_Move} @self
+  - setstance{s=neutral} @self
+
+# Eredita i player da @PIR, poi piazza 4 punti random vicino a loro.
+Sylvaron_Puddle_Wave:
+  Skills:
+  - sound{s=block.grass.break;volume=1.15;pitch=0.75} @self
+  - summon{type=SylvaronPuddle;amount=1;radius=0} @targetlocation
+  - summon{type=SylvaronPuddle;amount=1;radius=0} @RandomLocationsNearTargets{a=7;r=12;minradius=0;spacing=2.5;onsurface=false}
+  - summon{type=SylvaronPuddle;amount=1;radius=0} @RandomLocationsNearCaster{a=5;r=10;minradius=2;spacing=2.5;onsurface=false}
+
+# Telegraph a delay (no repeat), danno se sei dentro, poi remove.
+Sylvaron_Puddle_Boom:
+  Skills:
+  - particlering{particle=reddust;c=#4AFF5C;amount=6;radius=2.4;points=36;y=0.15} @self
+  - delay 8
+  - particlering{particle=reddust;c=#4AFF5C;amount=6;radius=2.4;points=36;y=0.15} @self
+  - delay 8
+  - particlering{particle=reddust;c=#00FF07;amount=6;radius=2.4;points=36;y=0.15} @self
+  - delay 6
+  - sound{s=block.azalea.break;volume=1.15;pitch=0.7} @self
+  - particlering{particle=reddust;c=#4AFF5C;amount=7;radius=2.5;points=40;y=0.2} @self
+  - particle{p=reddust;c=#1caf2f;a=18;hs=0.7;vs=0.2;y=0.4} @self
+  - damage{amount=17;ignorearmor=false;pkb=true} @PIR{r=2.5}
+  - delay 4
+  - remove @self
+
+
+# =============================================================================
+# Skill 4 – 2 torrette. Projectile wiki: sB=false trapassa i blocchi.
+# 2 player: limit+sort+stuti (wiki Target Limits). 1 player: entrambe sul nearest.
+# Durata skill = vita torrette, poi remove.
+# =============================================================================
+Sylvaron_Turrets:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - setstance{s=skilling} @self
+  - skill{s=Sylvaron_Tell_Turrets} @self
+  - delay 40
+  - sound{s=block.beacon.power_select;volume=1.2;pitch=0.8} @self
+  - sound{s=block.rooted_dirt.break;volume=1.2;pitch=0.55} @self
+  - summon{type=SylvaronTurretN;amount=1;radius=0} @Location{x=29;y=76;z=5}
+  - summon{type=SylvaronTurretS;amount=1;radius=0} @Location{x=29;y=75;z=53}
+  - delay 280
+  - remove @MobsInRadius{r=80;types=SylvaronTurretN}
+  - remove @MobsInRadius{r=80;types=SylvaronTurretS}
+  - delay 100
+  - setstance{s=neutral} @self
+
+Sylvaron_Turret_Tick:
+  Skills:
+  - particle{p=reddust;c=#4AFF5C;a=10;hs=0.04;vs=0.04} @origin
+  - particle{p=reddust;c=#00FF07;a=5;hs=0.08;vs=0.08} @origin
+
+Sylvaron_Turret_Hit:
+  Skills:
+  - sound{s=entity.iron_golem.attack;volume=0.85;pitch=1.15}
+  - particle{p=reddust;c=#4AFF5C;a=14;hs=0.22;vs=0.18;y=1}
+  - damage{amount=8;ignorearmor=false;pkb=true}
+
+Sylvaron_Turret_Pop:
+  Skills:
+  - sound{s=block.azalea.break;volume=1.0;pitch=0.75} @self
+  - particle{p=reddust;c=#4AFF5C;a=12;hs=0.3;vs=0.25;y=0.5} @self
+
+# Telegraph per skill: windup 2s (delay 40) con particelle + suono dedicati.
+Sylvaron_Tell_Sphere:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=block.grass.break;volume=1.4;pitch=0.5} @self
+  - sound{s=entity.warden.heartbeat;volume=1.1;pitch=0.7;delay=20} @self
+  - particlering{particle=reddust;c=#4AFF5C;amount=4;radius=2.8;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#2E8B57;amount=3;r=2.0;points=16;t=40;i=1;vy=24;oy=1.3} @self
+  - particle{p=block;m=moss_block;a=14;hs=0.8;vs=0.5;y=1.2;repeat=4;repeatInterval=10} @self
+
+Sylvaron_Tell_Sprouts:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=block.azalea.place;volume=1.4;pitch=0.6} @self
+  - sound{s=block.big_dripleaf.tilt_down;volume=1.1;pitch=0.8;delay=20} @self
+  - particlering{particle=reddust;c=#9AFF4D;amount=4;radius=2.2;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#4AFF5C;amount=3;r=1.5;points=16;t=40;i=1;vy=24;oy=1.3} @self
+  - particle{p=happyVillager;a=14;hs=0.8;vs=0.5;y=1.2;repeat=4;repeatInterval=10} @self
+
+Sylvaron_Tell_Puddles:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=block.bubble_column.upwards_inside;volume=1.4;pitch=0.7} @self
+  - sound{s=entity.evoker.prepare_attack;volume=1.1;pitch=0.9;delay=20} @self
+  - particlering{particle=reddust;c=#3DA5FF;amount=4;radius=3.0;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#4AFF5C;amount=3;r=2.1;points=16;t=40;i=1;vy=24;oy=1.3} @self
+  - particle{p=splash;a=14;hs=0.8;vs=0.5;y=1.2;repeat=4;repeatInterval=10} @self
+
+Sylvaron_Tell_Turrets:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=block.dispenser.dispense;volume=1.4;pitch=0.5} @self
+  - sound{s=block.piston.extend;volume=1.1;pitch=0.6;delay=20} @self
+  - particlering{particle=reddust;c=#4AFF5C;amount=4;radius=1.8;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#FFD24A;amount=3;r=1.3;points=16;t=40;i=1;vy=24;oy=1.3} @self
+  - particle{p=totem;a=14;hs=0.8;vs=0.5;y=1.2;repeat=4;repeatInterval=10} @self
+
+Sylvaron_Hold:
+  Skills:
+  - setAI{ai=false} @self
+  - velocity{mode=SET;velocityx=0;velocityy=0;velocityz=0} @self
+
+Sylvaron_Still:
+  Skills:
+  - setvariable{var=caster.boss_hold;type=INTEGER;value=1} @self
+  - skill{s=Sylvaron_Hold} @self
+  - defaultstate{mid=vine_guardian;type=walk;state=idle} @self
+  - state{s=walk;r=true} @self
+
+Sylvaron_Move:
+  Skills:
+  - setvariable{var=caster.boss_hold;type=INTEGER;value=0} @self
+  - defaultstate{mid=vine_guardian;type=walk;state=walk} @self
+  - setAI{ai=true} @self

@@ -1,0 +1,249 @@
+# FX combat Terratron (HitSwing / GotHit / IdleAura / SkillTell)
+# --- TERRATRON (#00FF79 / #00FF07) ---
+Terratron_HitSwing:
+  Skills:
+  - sound{s=entity.player.attack.sweep;volume=0.95;pitch=0.62} @target
+  - sound{s=block.rooted_dirt.hit;volume=0.8;pitch=0.72} @target
+  - sound{s=block.grass.hit;volume=0.55;pitch=0.85} @target
+  - skill{s=Terratron_Swing} @self
+  - particle{p=crit;a=10;hs=0.35;vs=0.25;y=1.15} @target
+  - particle{p=reddust;c=#00FF79;a=16;hs=0.5;vs=0.25;s=1.15;y=1.1} @target
+  - particle{p=block;m=moss_block;a=10;hs=0.4;vs=0.2;y=0.9} @target
+
+Terratron_Swing:
+  Skills:
+  - particle{p=reddust;c=#00FF79;a=4;hs=0.05;vs=0.05} @forward{f=0.7;rot=0;uo=2.15;lockpitch=true}
+  - particle{p=reddust;c=#00FF07;a=4;hs=0.05;vs=0.05} @forward{f=1.25;rot=0;uo=1.85;lockpitch=true}
+  - particle{p=reddust;c=#00FF79;a=5;hs=0.05;vs=0.05} @forward{f=1.7;rot=0;uo=1.25;lockpitch=true}
+  - particle{p=reddust;c=#00FF07;a=4;hs=0.05;vs=0.05} @forward{f=1.25;rot=0;uo=0.7;lockpitch=true}
+  - particle{p=reddust;c=#00FF79;a=4;hs=0.05;vs=0.05} @forward{f=0.7;rot=0;uo=0.3;lockpitch=true}
+
+Terratron_GotHit:
+  Skills:
+  - sound{s=entity.iron_golem.damage;volume=0.55;pitch=1.28} @self
+  - sound{s=block.rooted_dirt.hit;volume=0.45;pitch=1.4} @self
+  - particle{p=reddust;c=#00FF79;a=12;hs=0.45;vs=0.55;s=1.1;y=1.3} @self
+  - particle{p=reddust;c=#00FF07;a=7;hs=0.3;vs=0.4;s=0.9;y=1.15} @self
+  - particle{p=crit;a=7;hs=0.35;vs=0.4;y=1.4} @self
+  - particlering{particle=reddust;c=#00FF79;amount=2;radius=0.75;points=12;y=1.25} @self
+
+Terratron_IdleAura:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - particlering{particle=reddust;c=#00FF79;amount=2;radius=1.35;points=20;y=0.12} @self
+  - particle{p=happyVillager;a=3;hs=0.35;vs=0.25;y=1.1} @self
+
+Terratron_SkillTell:
+  Skills:
+  - sound{s=entity.ravager.roar;volume=0.55;pitch=1.45} @self
+  - sound{s=block.beacon.activate;volume=0.7;pitch=1.55} @self
+  - particlering{particle=reddust;c=#00FF07;amount=5;radius=1.8;points=28;y=0.15} @self
+  - particleorbital{particle=reddust;c=#00FF79;amount=3;r=1.4;points=14;t=18;i=1;vy=28;oy=1.2} @self
+
+TerratronSphere:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - setstance{s=skilling} @self
+  - skill{s=Terratron_Tell_Sphere} @self
+  - delay 40
+  - potion{type=SLOW;duration=130;level=2} @self
+  - sound{s=block.rooted_dirt.break;volume=1.6;pitch=0.55} @self
+  - sound{s=entity.ravager.roar;volume=0.7;pitch=1.35} @self
+  - particleorbital{particle=reddust;c=#00FF79;amount=5;r=2.2;points=28;t=50;i=1;vy=22;oy=1.1} @self
+  - particleorbital{particle=reddust;c=#00FF07;amount=4;r=3.4;points=22;t=50;i=1;vy=14;reversed=true;oy=1.5} @self
+  - particlering{particle=reddust;c=#1caf2f;amount=8;radius=2;points=56;y=0.15;repeat=6;repeatI=8} @self
+  - particle{p=happyVillager;a=70;hs=0.9;vs=0.6;y=1} @self
+  - particle{p=block;m=moss_block;a=80;hs=0.8;vs=0.35;y=0.2} @self
+
+  - delay 42
+  - particlering{particle=reddust;c=#7CFC00;amount=8;radius=2;points=64;y=0.1} @self
+  - delay 8
+  - state{s=atk2;li=4;lo=4} @self
+  - sound{s=entity.iron_golem.attack;volume=1.3;pitch=0.7} @self
+  - sound{s=block.grass.break;volume=1.4;pitch=0.6} @self
+  - particlesphere{particle=reddust;c=#1caf2f;amount=120;radius=2;y=1} @self
+  - particlering{particle=reddust;c=#00FF79;amount=8;radius=2.2;points=72;y=0.2} @self
+  - particle{p=block;m=moss_block;a=90;hs=1.1;vs=0.4;y=0.15} @self
+  - particle{p=totem;a=48;hs=0.7;vs=0.5;y=0.8} @self
+  - damage{amount=8;ignorearmor=false;pkb=true} @PIR{r=2}
+  - potion{type=SLOW;duration=100;level=2} @PIR{r=2}
+
+  - delay 12
+  - particlering{particle=reddust;c=#7CFC00;amount=8;radius=4;points=80;y=0.1} @self
+  - delay 8
+  - state{s=atk2;li=4;lo=4} @self
+  - sound{s=entity.iron_golem.attack;volume=1.5;pitch=0.55} @self
+  - sound{s=block.azalea.break;volume=1.5;pitch=0.7} @self
+  - particlesphere{particle=reddust;c=#1caf2f;amount=160;radius=4;y=1} @self
+  - particlering{particle=reddust;c=#00FF79;amount=8;radius=4.2;points=84;y=0.2} @self
+  - particlering{particle=reddust;c=#00FF07;amount=6;radius=3.2;points=56;y=0.85} @self
+  - particle{p=block;m=moss_block;a=110;hs=1.6;vs=0.5;y=0.15} @self
+  - particle{p=happyVillager;a=80;hs=1.4;vs=0.6;y=0.6} @self
+  - damage{amount=12;ignorearmor=false;pkb=true} @PIR{r=4}
+  - potion{type=SLOW;duration=100;level=2} @PIR{r=4}
+
+  - delay 12
+  - particlering{particle=reddust;c=#7CFC00;amount=10;radius=5;points=90;y=0.1} @self
+  - delay 8
+  - state{s=atk2;li=4;lo=4} @self
+  - sound{s=entity.generic.explode;volume=1.6;pitch=0.55} @self
+  - sound{s=block.rooted_dirt.break;volume=1.8;pitch=0.45} @self
+  - particlesphere{particle=reddust;c=#1caf2f;amount=200;radius=5;y=1} @self
+  - particlering{particle=reddust;c=#00FF79;amount=10;radius=5.2;points=96;y=0.15} @self
+  - particlering{particle=reddust;c=#00FF07;amount=8;radius=4;points=72;y=1.1} @self
+  - particle{p=block;m=moss_block;a=140;hs=2;vs=0.6;y=0.2} @self
+  - particle{p=totem;a=70;hs=1.5;vs=0.8;y=1} @self
+  - particle{p=largeexplode;a=6;hs=0.5;vs=0.25;y=0.6} @self
+  - damage{amount=17;ignorearmor=true;pkb=true} @PIR{r=5}
+  - potion{type=SLOW;duration=120;level=2} @PIR{r=5}
+  - skill{s=Terratron_Recover} @self
+
+
+Terratronspawn:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - setstance{s=spawning} @self
+  - skill{s=Terratron_Still} @self
+  - potion{type=SLOW;duration=50;level=99} @self
+  - sound{s=block.grass.break;volume=1.6;pitch=0.5} @self
+  - sound{s=block.beacon.ambient;volume=0.9;pitch=0.7} @self
+  - particleorbital{particle=reddust;c=#00FF79;amount=6;r=2;points=28;t=55;i=1;vy=18;oy=0.9} @self
+  - particleorbital{particle=reddust;c=#00FF07;amount=4;r=3.1;points=20;t=55;i=1;vy=12;reversed=true;oy=1.4} @self
+  - particlering{particle=reddust;c=#1caf2f;amount=8;radius=2;points=64;y=0.1} @self
+  - particle{p=block;m=moss_block;a=60;hs=0.7;vs=0.3;y=0.15} @self
+  - particle{p=happyVillager;a=20;hs=0.6;vs=0.4;y=0.8} @self
+
+  - delay 20
+  - sound{s=block.azalea.break;volume=1.8;pitch=0.65} @self
+  - sound{s=block.beacon.power_select;volume=0.85;pitch=1.1} @self
+  - particlering{particle=reddust;c=#00FF79;amount=8;radius=3;points=72;y=0.2} @self
+  - particlering{particle=reddust;c=#1caf2f;amount=6;radius=2.2;points=48;y=0.85} @self
+  - particle{p=happyVillager;a=55;hs=1;vs=0.5;y=0.8} @self
+  - particle{p=totem;a=28;hs=0.7;vs=0.45;y=1.0} @self
+
+  - delay 20
+  - sound{s=block.rooted_dirt.break;volume=2.0;pitch=0.7} @self
+  - particlering{particle=reddust;c=#00FF07;amount=8;radius=4.2;points=84;y=0.15} @self
+  - particlering{particle=reddust;c=#00FF79;amount=8;radius=3;points=64;y=1.1} @self
+  - particle{p=totem;a=50;hs=0.9;vs=0.6;y=1} @self
+  - particlesphere{particle=reddust;c=#00FF79;amount=60;radius=1.4;y=1} @self
+
+  - delay 10
+  - fakelightning @self
+  - sound{s=entity.lightning_bolt.thunder;volume=0.85;pitch=1.35} @self
+  - sound{s=entity.evoker.prepare_summon;volume=0.9;pitch=0.85} @self
+  - particlesphere{particle=reddust;c=#00FF79;amount=140;radius=1.9;y=1} @self
+  - particlering{particle=reddust;c=#00FF07;amount=10;radius=2.4;points=48;y=0.2} @self
+  - particle{p=totem;a=70;hs=1;vs=0.9;y=1} @self
+  - particle{p=block;m=moss_block;a=90;hs=1.1;vs=0.5;y=0.2} @self
+  - skill{s=Terratron_Move} @self
+  - setstance{s=neutral} @self
+
+
+Terratron_Beam:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - setstance{s=skilling} @self
+  - skill{s=Terratron_Tell_Beam} @self
+  - delay 40
+  - potion{type=SLOW;duration=120;level=2} @self
+  - sound{s=entity.evoker.prepare_attack;volume=1.5;pitch=0.65} @self
+  - sound{s=block.rooted_dirt.break;volume=1.3;pitch=0.5} @self
+  - particlering{particle=reddust;c=#7CFC00;amount=8;radius=2.4;points=56;y=0.1} @self
+  - particleorbital{particle=reddust;c=#00FF79;amount=5;r=1.6;points=20;t=20;i=1;vy=26;oy=1.3} @self
+  - delay 20
+  - skill{s=Terratron_Beam_Pulse} @target
+  - delay 20
+  - skill{s=Terratron_Beam_Pulse} @target
+  - delay 20
+  - skill{s=Terratron_Beam_Pulse} @target
+  - delay 16
+  - skill{s=Terratron_Recover} @self
+
+Terratron_Recover:
+  Skills:
+  - delay 80
+  - setstance{s=neutral} @self
+
+Terratron_Random:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - skill{s=Terratron_SkillTell} @self
+  - randomskill{s=TerratronSphere,Terratron_Beam} @self
+
+Terratron_Beam_Pulse:
+  Skills:
+  - state{s=atk2;li=4;lo=4} @self
+  - look
+  - sound{s=entity.blaze.shoot;volume=0.9;pitch=0.7} @self
+  - missile{onStart=Terratron_Beam_Start;onTick=Terratron_Beam_Trail;onHit=Terratron_Beam_Hit;onEnd=Terratron_Beam_End;v=3.2;i=1;in=0.88;hR=1.05;vR=1.05;hp=true;hnp=false;mr=26;md=80;syo=1.5;sfo=0.5;stopAtBlock=false;requireLineOfSight=false;highAccuracyMode=false} @target
+
+Terratron_Beam_Start:
+  Skills:
+  - particlesphere{particle=reddust;c=#00FF79;amount=24;radius=0.6} @origin
+  - particle{p=totem;a=12;hs=0.2;vs=0.2} @origin
+
+Terratron_Beam_Trail:
+  Skills:
+  - particle{p=reddust;c=#00FF79;a=8;hs=0.08;vs=0.08} @origin
+  - particle{p=reddust;c=#00FF07;a=5;hs=0.14;vs=0.14} @origin
+  - particle{p=happyVillager;a=2;hs=0.06;vs=0.06} @origin
+
+Terratron_Beam_Hit:
+  Skills:
+  - sound{s=entity.iron_golem.attack;volume=1.2;pitch=0.75}
+  - sound{s=block.azalea.break;volume=1.1;pitch=0.6}
+  - particlesphere{particle=reddust;c=#1caf2f;amount=48;radius=1.2;y=1}
+  - particlering{particle=reddust;c=#00FF79;amount=4;radius=1.2;points=16;y=0.15}
+  - particle{p=totem;a=6;hs=0.4;vs=0.3;y=1}
+  - particle{p=block;m=moss_block;a=12;hs=0.5;vs=0.3;y=0.2}
+  - damage{amount=6;ignorearmor=false;pkb=true}
+  - damage{amount=3;ignorearmor=false;pkb=true} @PIR{r=1.2}
+
+Terratron_Beam_End:
+  Skills:
+  - particle{p=reddust;c=#00FF79;a=40;hs=0.3;vs=0.3} @origin
+  - particle{p=happyVillager;a=10;hs=0.2;vs=0.2} @origin
+
+# Telegraph per skill: windup 2s (delay 40) con particelle + suono dedicati.
+Terratron_Tell_Sphere:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=block.rooted_dirt.break;volume=1.4;pitch=0.5} @self
+  - sound{s=block.amethyst_block.resonate;volume=1.1;pitch=0.6;delay=20} @self
+  - particlering{particle=reddust;c=#00FF07;amount=4;radius=2.4;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#7CFC00;amount=3;r=1.7;points=16;t=40;i=1;vy=24;oy=1.3} @self
+  - particle{p=happyVillager;a=14;hs=0.8;vs=0.5;y=1.2;repeat=4;repeatInterval=10} @self
+
+Terratron_Tell_Beam:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=block.beacon.power_select;volume=1.4;pitch=1.6} @self
+  - sound{s=entity.evoker.prepare_wololo;volume=1.1;pitch=1.2;delay=20} @self
+  - particlering{particle=reddust;c=#7CFC00;amount=4;radius=1.6;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#FFFFFF;amount=3;r=1.1;points=16;t=40;i=1;vy=24;oy=1.3} @self
+  - particle{p=crit;a=14;hs=0.8;vs=0.5;y=1.2;repeat=4;repeatInterval=10} @self
+
+Terratron_Hold:
+  Skills:
+  - setAI{ai=false} @self
+  - velocity{mode=SET;velocityx=0;velocityy=0;velocityz=0} @self
+
+Terratron_Still:
+  Skills:
+  - setvariable{var=caster.boss_hold;type=INTEGER;value=1} @self
+  - skill{s=Terratron_Hold} @self
+  - defaultstate{mid=am_goblin_boss;type=walk;state=idle} @self
+  - state{s=walk;r=true} @self
+  - state{s=fastwalk;r=true} @self
+
+Terratron_Move:
+  Skills:
+  - setvariable{var=caster.boss_hold;type=INTEGER;value=0} @self
+  - defaultstate{mid=am_goblin_boss;type=walk;state=walk} @self
+  - setAI{ai=true} @self

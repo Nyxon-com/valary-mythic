@@ -1,0 +1,345 @@
+
+Traghion:
+  Type: ZOMBIE
+  Faction: terra
+  Health: '2300'
+  Damage: '35'
+  BossBar:
+    Enabled: true
+    Title: '<b><gradient:#4AFF5C:#00FF07> ᴛʀᴀɢʜɪᴏɴ</b> &7| <caster.hp> &a❤ '
+    Range: 48
+    Color: GREEN
+    Style: NOTCHED_20
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - movetowardstarget
+  - randomstroll
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - players
+  Options:
+    MovementSpeed: '0.35'
+    MaxCombatDistance: 64
+    FollowRange: 64
+    KnockbackResistance: 1
+    Despawn: false
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    Silent: true
+    Invisible: true
+    PreventSunburn: true
+    AlwaysShowName: false
+    scale: 1.25
+  Skills:
+  - model{mid=experience_golem;save=true} @self ~onSpawn
+  - model{mid=experience_golem;save=true} @self ~onLoad
+  - setstance{s=neutral} @self ~onSpawn
+  - setvariable{var=caster.tragh_acc;type=DOUBLE;value=0} @self ~onSpawn
+  - setvariable{var=caster.tragh_last;type=DOUBLE;value=2000} @self ~onSpawn
+  - potion{type=FIRE_RESISTANCE;duration=999999;level=0} @self ~onSpawn
+  - attribute{attr=GENERIC_ATTACK_KNOCKBACK;a=0} @self ~onSpawn
+  - setvariable{var=caster.boss_pin;type=LOCATION} @self ~onSpawn
+  - skill{s=Traghionspawn} @self ~onSpawn
+  - skill{s=Boss_Pin} @self ~onTimer:1 ?stance{s=spawning}
+  - skill{s=Traghion_Hold} @self ~onTimer:1 ?variableEquals{var=caster.boss_hold;value=1}
+  - cancelevent{sync=true} @self ~onDamaged ?stance{s=spawning}
+  - skill{s=Traghion_NoHit;sync=true} @self ~onDamaged
+  - skill{s=Traghion_GotHit} @self ~onDamaged
+  - skill{s=Traghion_Random} @self ~onTimer:190 >50%
+  - skill{s=Traghion_Random} @self ~onTimer:160 <50%
+  - skill{s=Traghion_Random} @self ~onTimer:160 =50%
+  - skill{s=Traghion_IdleAura} @self ~onTimer:35
+  - skill{s=Traghion_HitSwing} @target ~onAttack
+  - skill{s=Traghion_Cleanup} @self ~onDeath
+  - message{m="<b><gradient:#D009E5:#DE0EBF>BOS</gradient><gradient:#DE0EBF:#DE0EBF>S</gradient></b>&7»
+    <trigger.name> ha sconfitto <b><gradient:#4AFF5C:#00FF07>ᴛʀᴀɢʜɪᴏɴ</b>&7"} @PlayersInWorld
+    ~onDeath
+  Drops:
+  - cmd{command="crate give <trigger.name> traghion 1"} 1 1
+  - cmd{command="mmocore admin exp give <trigger.name> main 14"} 1 1
+  - cmd{command="mmoitems give MATERIAL FRAMMENTO_DUNGEON <trigger.name> 1"} 1 1
+  - cmd{command="mmoitems give MATERIAL FRAMMENTO_DUNGEON <trigger.name> 1"} 1 0.5
+  - cmd{command="mmoitems give MATERIAL FRAMMENTO_DUNGEON <trigger.name> 1"} 1 0.5
+  - cmd{command="mmoitems give MATERIAL LIME_CONCENTRATO <trigger.name> 1"} 1 0.05
+  - cmd{command="mmoitems give GEM_STONE GEMMA_VERDE <trigger.name> 1"} 1 0.08
+  - cmd{command="mmoitems give GEM_STONE GEMMA_BLU <trigger.name> 1"} 1 0.08
+  - cmd{command="mmoitems give GEM_STONE GEMMA_ROSSA <trigger.name> 1"} 1 0.08
+  - cmd{command="crate give <trigger.name> talassa 1"} 1 0.01
+
+TraghionFonte:
+  Type: BABY_ZOMBIE
+  Faction: terra
+  Display: ' '
+  Health: 50
+  Damage: 0
+  Equipment:
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2RkYWYyZTk0NDUzZjUzMDg2MWUwNWEwMGQ0MzRhZTRjMDFhYWZkMDQ5OWZmMmMyNGNiZTFiZjM0OTlmMmU0MCJ9fX0=}
+    HEAD
+  AIGoalSelectors:
+  - clear
+  Options:
+    MovementSpeed: 0
+    FollowRange: 0
+    KnockbackResistance: 1
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    RandomizeProperties: false
+    AlwaysShowName: false
+    Silent: true
+    Invisible: true
+    Despawn: true
+    PreventSunburn: true
+    PreventConversion: true
+    PreventJockeyMounts: true
+    Gravity: true
+    Baby: true
+    Collidable: true
+  DamageModifiers:
+  - FIRE 0
+  - FIRE_TICK 0
+  - LAVA 0
+  - HOT_FLOOR 0
+  Skills:
+  - attribute{attr=GENERIC_ATTACK_KNOCKBACK;a=0} @self ~onSpawn
+  - potion{type=INVISIBILITY;duration=9999;level=0} @self ~onSpawn
+  - potion{type=FIRE_RESISTANCE;duration=9999;level=0} @self ~onSpawn
+  - skill{s=TraghionFonte_Pulse} @self ~onTimer:16
+  - skill{s=TraghionFonte_Gift} @self ~onDeath
+  Drops: []
+
+TraghionArciere:
+  Type: STRAY
+  Faction: terra
+  Display: ' '
+  Health: 50
+  Damage: 0
+  AIGoalSelectors:
+  - clear
+  Options:
+    MovementSpeed: 0
+    FollowRange: 0
+    KnockbackResistance: 1
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    RandomizeProperties: false
+    AlwaysShowName: false
+    Silent: true
+    Invisible: true
+    Despawn: true
+    PreventSunburn: true
+    PreventConversion: true
+    Gravity: false
+    Collidable: false
+    Invincible: true
+  Equipment:
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjEyYTAzYTRjMTFiNGQ0NzI0NzJlN2U0NTkzZDJlMTI2YTYyNTllMzNjYzgxZjQ0ZWIwNWNmMDQyZDA3Njk2NyJ9fX0=} HEAD
+  DamageModifiers:
+  - FIRE 0
+  - FIRE_TICK 0
+  - LAVA 0
+  - HOT_FLOOR 0
+  Skills:
+  - attribute{attr=GENERIC_ATTACK_KNOCKBACK;a=0} @self ~onSpawn
+  - potion{type=INVISIBILITY;duration=9999;level=0} @self ~onSpawn
+  - potion{type=FIRE_RESISTANCE;duration=9999;level=0} @self ~onSpawn
+  - potion{type=SLOW_FALLING;duration=9999;level=0} @self ~onSpawn
+  - attribute{attr=GENERIC_GRAVITY;a=0} @self ~onSpawn
+  - cancelevent{sync=true} @self ~onDamaged
+  - skill{s=Traghion_Arc_Fire} @self ~onSignal:TRAGHION_ARC
+  Drops: []
+
+TraghionArcBurst:
+  Type: ARMOR_STAND
+  Display: ' '
+  Health: 50
+  Damage: 0
+  AIGoalSelectors:
+  - clear
+  Options:
+    KnockbackResistance: 1
+    Marker: false
+    Invisible: true
+    Small: true
+    Gravity: false
+    Invincible: true
+    AlwaysShowName: false
+    Silent: true
+    Collidable: false
+    PreventOtherDrops: true
+    Despawn: true
+  Skills:
+  - attribute{attr=GENERIC_ATTACK_KNOCKBACK;a=0} @self ~onSpawn
+  - potion{type=INVISIBILITY;duration=9999;level=0} @self ~onSpawn
+  - potion{type=SLOW_FALLING;duration=9999;level=0} @self ~onSpawn
+  - attribute{attr=GENERIC_GRAVITY;a=0} @self ~onSpawn
+  - cancelevent{sync=true} @self ~onDamaged
+  - skill{s=Traghion_Arc_Burst_Start} @self ~onSpawn
+  Drops: []
+
+TraghionPuddle:
+  Type: ARMOR_STAND
+  Health: 20
+  Display: ' '
+  Options:
+    KnockbackResistance: 1
+    Marker: false
+    Invisible: true
+    Small: true
+    Silent: true
+    Gravity: false
+    PreventOtherDrops: true
+    AlwaysShowName: false
+    Despawn: true
+    Collidable: false
+    Invincible: true
+    BasePlate: false
+  Skills:
+  - attribute{attr=GENERIC_ATTACK_KNOCKBACK;a=0} @self ~onSpawn
+  - skill{s=Traghion_Puddle_Boom} @self ~onSpawn
+  Drops: []
+
+TraghionPuddleSlow:
+  Type: ARMOR_STAND
+  Health: 20
+  Display: ' '
+  Options:
+    KnockbackResistance: 1
+    Marker: false
+    Invisible: true
+    Small: true
+    Silent: true
+    Gravity: false
+    PreventOtherDrops: true
+    AlwaysShowName: false
+    Despawn: true
+    Collidable: false
+    Invincible: true
+    BasePlate: false
+  Skills:
+  - attribute{attr=GENERIC_ATTACK_KNOCKBACK;a=0} @self ~onSpawn
+  - skill{s=Traghion_PuddleSlow_Boom} @self ~onSpawn
+  Drops: []
+
+TraghionHeal:
+  Type: BABY_ZOMBIE
+  Display: ' '
+  Health: 28
+  Damage: 0
+  Equipment:
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGVlMmI1OGJiMjA3NDY2YTk2YTVjYzExMTRhMWFjZGRiNjk2ZGMzZTMyZTc5NzVlN2UzMzE0NGVmZmU2M2JmIn19fQ==}
+    HEAD
+  AIGoalSelectors:
+  - clear
+  - randomstroll
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  Options:
+    MovementSpeed: 0.26
+    FollowRange: 16
+    KnockbackResistance: 1
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    RandomizeProperties: false
+    AlwaysShowName: false
+    Silent: true
+    Invisible: true
+    Despawn: true
+    PreventSunburn: true
+    PreventConversion: true
+    PreventJockeyMounts: true
+    Gravity: true
+    Glowing: false
+    Baby: true
+  DamageModifiers:
+  - FIRE 0
+  - FIRE_TICK 0
+  - LAVA 0
+  - HOT_FLOOR 0
+  Skills:
+  - attribute{attr=GENERIC_ATTACK_KNOCKBACK;a=0} @self ~onSpawn
+  - potion{type=INVISIBILITY;duration=9999;level=0} @self ~onSpawn
+  - potion{type=FIRE_RESISTANCE;duration=9999;level=0} @self ~onSpawn
+  - skill{s=TraghionHeal_Place} @self ~onSpawn
+  - skill{s=TraghionHeal_Pulse} @self ~onTimer:10
+  - skill{s=TraghionHeal_Unlava} @self ~onTimer:16
+  - skill{s=TraghionHeal_InLava} @self ~onTimer:16
+  - skill{s=TraghionHeal_Pop} @self ~onDeath
+  Drops: []
+
+TraghionTurretA:
+  Type: VILLAGER
+  Faction: terra
+  Display: ' '
+  Health: 1
+  Damage: 0
+  AIGoalSelectors:
+  - clear
+  Options:
+    MovementSpeed: 0
+    FollowRange: 64
+    KnockbackResistance: 1
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    AlwaysShowName: false
+    Silent: true
+    Invisible: true
+    Despawn: true
+    PreventSunburn: true
+    Invincible: true
+    Gravity: false
+  Equipment:
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGVlMmI1OGJiMjA3NDY2YTk2YTVjYzExMTRhMWFjZGRiNjk2ZGMzZTMyZTc5NzVlN2UzMzE0NGVmZmU2M2JmIn19fQ==} HEAD
+  Skills:
+  - attribute{attr=GENERIC_ATTACK_KNOCKBACK;a=0} @self ~onSpawn
+  - potion{type=INVISIBILITY;duration=9999;level=0} @self ~onSpawn
+  - potion{type=LEVITATION;duration=9999;level=255} @self ~onSpawn
+  - potion{type=SLOW_FALLING;duration=9999;level=0} @self ~onSpawn
+  - cancelevent{sync=true} @self ~onDamaged
+  - particleorbital{particle=reddust;c=#00FF79;amount=2;r=0.7;points=8;t=240;i=2;vy=8;oy=0.3}
+    @self ~onSpawn
+  - sound{s=entity.blaze.shoot;volume=0.7;pitch=1.3} @self ~onTimer:14
+  - projectile{onTick=Traghion_Turret_Tick;onHit=Traghion_Turret_Hit;v=17;i=1;g=0;hR=1.5;vR=1.5;hp=true;hnp=false;mr=200;syo=0.5;sfo=0.2;stopAtBlock=false;requireLineOfSight=false;highAccuracyMode=false}
+    @PIR{r=200} ~onTimer:14
+  - skill{s=Traghion_Turret_Pop} @self ~onDeath
+  Drops: []
+
+TraghionTurretB:
+  Type: VILLAGER
+  Faction: terra
+  Display: ' '
+  Health: 1
+  Damage: 0
+  AIGoalSelectors:
+  - clear
+  Options:
+    MovementSpeed: 0
+    FollowRange: 64
+    KnockbackResistance: 1
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    AlwaysShowName: false
+    Silent: true
+    Invisible: true
+    Despawn: true
+    PreventSunburn: true
+    Invincible: true
+    Gravity: false
+  Equipment:
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGVlMmI1OGJiMjA3NDY2YTk2YTVjYzExMTRhMWFjZGRiNjk2ZGMzZTMyZTc5NzVlN2UzMzE0NGVmZmU2M2JmIn19fQ==} HEAD
+  Skills:
+  - attribute{attr=GENERIC_ATTACK_KNOCKBACK;a=0} @self ~onSpawn
+  - potion{type=INVISIBILITY;duration=9999;level=0} @self ~onSpawn
+  - potion{type=LEVITATION;duration=9999;level=255} @self ~onSpawn
+  - potion{type=SLOW_FALLING;duration=9999;level=0} @self ~onSpawn
+  - cancelevent{sync=true} @self ~onDamaged
+  - particleorbital{particle=reddust;c=#4AFF5C;amount=2;r=0.7;points=8;t=240;i=2;vy=8;oy=0.3}
+    @self ~onSpawn
+  - sound{s=entity.blaze.shoot;volume=0.7;pitch=1.3} @self ~onTimer:14
+  - projectile{onTick=Traghion_Turret_Tick;onHit=Traghion_Turret_Hit;v=17;i=1;g=0;hR=1.5;vR=1.5;hp=true;hnp=false;mr=200;syo=0.5;sfo=0.2;stopAtBlock=false;requireLineOfSight=false;highAccuracyMode=false}
+    @PIR{r=200} ~onTimer:14
+  - skill{s=Traghion_Turret_Pop} @self ~onDeath
+  Drops: []
+

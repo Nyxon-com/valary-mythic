@@ -1,0 +1,699 @@
+# FX combat Traghion (HitSwing / GotHit / IdleAura / SkillTell)
+# --- TRAGHION (#4AFF5C / #00FF07 + accenti foresta) ---
+Traghion_HitSwing:
+  Skills:
+  - sound{s=entity.player.attack.sweep;volume=1.0;pitch=0.55} @target
+  - sound{s=entity.zombie.attack_wooden_door;volume=0.45;pitch=1.4} @target
+  - sound{s=block.rooted_dirt.hit;volume=0.7;pitch=0.7} @target
+  - skill{s=Traghion_Swing} @self
+  - particle{p=crit;a=10;hs=0.35;vs=0.25;y=1.2} @target
+  - particle{p=reddust;c=#4AFF5C;a=18;hs=0.55;vs=0.25;s=1.15;y=1.2} @target
+  - particle{p=block;m=moss_block;a=10;hs=0.4;vs=0.2;y=0.95} @target
+
+Traghion_Swing:
+  Skills:
+  - particle{p=reddust;c=#4AFF5C;a=4;hs=0.05;vs=0.05} @forward{f=0.7;rot=0;uo=2.15;lockpitch=true}
+  - particle{p=reddust;c=#00FF07;a=4;hs=0.05;vs=0.05} @forward{f=1.25;rot=0;uo=1.85;lockpitch=true}
+  - particle{p=reddust;c=#4AFF5C;a=5;hs=0.05;vs=0.05} @forward{f=1.7;rot=0;uo=1.25;lockpitch=true}
+  - particle{p=reddust;c=#00FF07;a=4;hs=0.05;vs=0.05} @forward{f=1.25;rot=0;uo=0.7;lockpitch=true}
+  - particle{p=reddust;c=#4AFF5C;a=4;hs=0.05;vs=0.05} @forward{f=0.7;rot=0;uo=0.3;lockpitch=true}
+
+Traghion_GotHit:
+  Skills:
+  - sound{s=entity.zombie.hurt;volume=0.55;pitch=0.55} @self
+  - sound{s=entity.iron_golem.damage;volume=0.45;pitch=1.1} @self
+  - sound{s=block.rooted_dirt.hit;volume=0.4;pitch=1.3} @self
+  - particle{p=reddust;c=#4AFF5C;a=14;hs=0.5;vs=0.6;s=1.15;y=1.4} @self
+  - particle{p=reddust;c=#00FF07;a=8;hs=0.35;vs=0.45;s=0.95;y=1.2} @self
+  - particle{p=crit;a=8;hs=0.4;vs=0.45;y=1.5} @self
+  - particlering{particle=reddust;c=#4AFF5C;amount=2;radius=0.9;points=14;y=1.35} @self
+
+Traghion_IdleAura:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - particlering{particle=reddust;c=#4AFF5C;amount=2;radius=1.65;points=24;y=0.14} @self
+  - particle{p=happyVillager;a=3;hs=0.4;vs=0.3;y=1.25} @self
+  - particle{p=block;m=moss_block;a=4;hs=0.3;vs=0.15;y=0.25} @self
+
+Traghion_SkillTell:
+  Skills:
+  - sound{s=entity.warden.heartbeat;volume=0.9;pitch=0.8} @self
+  - sound{s=block.beacon.activate;volume=0.85;pitch=1.25} @self
+  - particlering{particle=reddust;c=#00FF07;amount=6;radius=2.2;points=34;y=0.15} @self
+  - particleorbital{particle=reddust;c=#4AFF5C;amount=4;r=1.8;points=16;t=20;i=1;vy=24;oy=1.35} @self
+
+# Traghion – skill random ogni ~16s (onTimer:320). Stance skilling blocca overlap;
+# a fine skill resta un delay prima di tornare neutral.
+
+Traghion_Random:
+  Conditions:
+  - stance{s=neutral}
+  - variableEquals{var=caster.tragh_wait;value=1} false
+  Skills:
+  - skill{s=Traghion_SkillTell} @self
+  - randomskill{s=Traghion_Tide,Traghion_Arcs,Traghion_Puddles,Traghion_Minions} @self
+
+# Teschi: ovest -30 51 79 | nord 0 51 109 | est 30 51 79. Linee dai teschi al boss.
+Traghionspawn:
+  Skills:
+  - setstance{s=spawning} @self
+  - skill{s=Traghion_Still} @self
+  - potion{type=SLOW;duration=130;level=99} @self
+  - potion{type=WEAKNESS;duration=130;level=99} @self
+  - potion{type=DAMAGE_RESISTANCE;duration=130;level=99} @self
+
+  - sound{s=block.beacon.ambient;volume=1.4;pitch=0.55} @self
+  - sound{s=block.grass.break;volume=1.6;pitch=0.4} @self
+  - sound{s=entity.elder_guardian.curse;volume=0.7;pitch=0.55} @self
+  - skill{s=Traghionspawn_SkullWake} @self
+  - particlering{particle=reddust;c=#1caf2f;amount=5;radius=2.4;points=40;y=0.12} @self
+  - particle{p=block;m=moss_block;a=14;hs=0.6;vs=0.25;y=0.3} @self
+
+  - delay 16
+  - sound{s=block.beacon.power_select;volume=1.25;pitch=0.65} @self
+  - skill{s=Traghionspawn_BeamW} @self
+  - particleorbital{particle=reddust;c=#00FF79;amount=3;r=1.8;points=16;t=90;i=1;vy=22;oy=1.3} @self
+
+  - delay 14
+  - sound{s=block.beacon.power_select;volume=1.25;pitch=0.8} @self
+  - skill{s=Traghionspawn_BeamW} @self
+  - skill{s=Traghionspawn_BeamN} @self
+  - particleorbital{particle=reddust;c=#4AFF5C;amount=3;r=2.8;points=14;t=76;i=1;vy=16;reversed=true;oy=1.6} @self
+  - particlering{particle=reddust;c=#00FF07;amount=4;radius=3.2;points=44;y=0.14} @self
+
+  - delay 14
+  - sound{s=entity.evoker.prepare_attack;volume=1.2;pitch=0.55} @self
+  - skill{s=Traghionspawn_BeamW} @self
+  - skill{s=Traghionspawn_BeamN} @self
+  - skill{s=Traghionspawn_BeamE} @self
+  - particlering{particle=reddust;c=#1caf2f;amount=5;radius=4.4;points=52;y=0.12} @self
+  - particle{p=happyVillager;a=20;hs=0.9;vs=0.45;y=1.1} @self
+
+  - delay 12
+  - sound{s=entity.warden.heartbeat;volume=1.3;pitch=0.7} @self
+  - skill{s=Traghionspawn_BeamW} @self
+  - skill{s=Traghionspawn_BeamN} @self
+  - skill{s=Traghionspawn_BeamE} @self
+  - fakelightning{l=false} @self
+  - particlesphere{particle=reddust;c=#00FF79;amount=90;radius=2.0;y=1} @self
+  - particle{p=totem;a=24;hs=1.2;vs=0.4;y=0.35} @self
+
+  - delay 12
+  - sound{s=entity.warden.sonic_charge;volume=0.9;pitch=0.6} @self
+  - skill{s=Traghionspawn_BeamW} @self
+  - skill{s=Traghionspawn_BeamN} @self
+  - skill{s=Traghionspawn_BeamE} @self
+  - particleorbital{particle=reddust;c=#4AFF5C;amount=3;r=3.6;points=16;t=40;i=1;vy=14;oy=1.2} @self
+  - particlering{particle=reddust;c=#00FF07;amount=6;radius=5.6;points=56;y=0.14} @self
+
+  - delay 12
+  - sound{s=entity.generic.explode;volume=1.65;pitch=0.45} @self
+  - sound{s=entity.warden.sonic_boom;volume=0.75;pitch=0.55} @self
+  - sound{s=block.rooted_dirt.break;volume=1.5;pitch=0.35} @self
+  - skill{s=Traghionspawn_BeamW} @self
+  - skill{s=Traghionspawn_BeamN} @self
+  - skill{s=Traghionspawn_BeamE} @self
+  - fakelightning{l=false} @self
+  - particlesphere{particle=reddust;c=#1caf2f;amount=280;radius=4.2;y=1} @self
+  - particlesphere{particle=reddust;c=#00FF79;amount=120;radius=2.4;y=1} @self
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=70;radius=1.4;y=1} @self
+  - particlering{particle=reddust;c=#00FF07;amount=7;radius=6.4;points=64;y=0.12} @self
+  - particlering{particle=reddust;c=#1caf2f;amount=5;radius=4.8;points=48;y=1.1} @self
+  - particle{p=largeexplode;a=4;hs=1.0;vs=0.35;y=0.7} @self
+  - particle{p=totem;a=36;hs=2.0;vs=0.5;y=0.35} @self
+  - particle{p=happyVillager;a=28;hs=1.6;vs=0.7;y=1.15} @self
+  - particle{p=block;m=moss_block;a=40;hs=1.4;vs=0.4;y=0.2} @self
+  - potionclear{type=SLOW} @self
+  - potionclear{type=WEAKNESS} @self
+  - potionclear{type=DAMAGE_RESISTANCE} @self
+  - setstance{s=neutral} @self
+
+Traghionspawn_SkullWake:
+  Skills:
+  - particleorbital{particle=reddust;c=#1caf2f;amount=3;r=1.1;points=12;t=90;i=1;vy=18;oy=0.45} @Location{x=-29.5;y=51.5;z=79.5}
+  - particleorbital{particle=reddust;c=#00FF79;amount=3;r=1.1;points=12;t=90;i=1;vy=18;oy=0.45} @Location{x=0.5;y=51.5;z=109.5}
+  - particleorbital{particle=reddust;c=#4AFF5C;amount=3;r=1.1;points=12;t=90;i=1;vy=18;oy=0.45} @Location{x=30.5;y=51.5;z=79.5}
+  - particlering{particle=reddust;c=#1caf2f;amount=4;radius=1.3;points=18;y=0.05} @Location{x=-29.5;y=51.5;z=79.5}
+  - particlering{particle=reddust;c=#00FF79;amount=4;radius=1.3;points=18;y=0.05} @Location{x=0.5;y=51.5;z=109.5}
+  - particlering{particle=reddust;c=#4AFF5C;amount=4;radius=1.3;points=18;y=0.05} @Location{x=30.5;y=51.5;z=79.5}
+
+# Wiki particleline: amount/hs/vs per punto = fascio grosso. Scala: W poi N poi E.
+Traghionspawn_BeamW:
+  Skills:
+  - particlesphere{particle=reddust;c=#1caf2f;amount=42;radius=1.1;y=0.2} @Location{x=-29.5;y=51.5;z=79.5}
+  - particle{p=happyVillager;a=7;hs=0.3;vs=0.25;y=0.15} @Location{x=-29.5;y=51.5;z=79.5}
+  - particleline{particle=reddust;c=#1caf2f;amount=3;db=0.18;hs=0.2;vs=0.2;origin=@Location{x=-29.5;y=51.5;z=79.5};fo=true;syo=0.35;tyo=1.7} @self
+  - particleline{particle=reddust;c=#00FF79;amount=3;db=0.2;hs=0.12;vs=0.12;origin=@Location{x=-29.5;y=51.5;z=79.5};fo=true;syo=0.35;tyo=1.7} @self
+  - particleline{particle=reddust;c=#4AFF5C;amount=2;db=0.22;hs=0.05;vs=0.05;origin=@Location{x=-29.5;y=51.5;z=79.5};fo=true;syo=0.35;tyo=1.7} @self
+
+Traghionspawn_BeamN:
+  Skills:
+  - particlesphere{particle=reddust;c=#00FF79;amount=42;radius=1.1;y=0.2} @Location{x=0.5;y=51.5;z=109.5}
+  - particle{p=happyVillager;a=7;hs=0.3;vs=0.25;y=0.15} @Location{x=0.5;y=51.5;z=109.5}
+  - particleline{particle=reddust;c=#1caf2f;amount=3;db=0.18;hs=0.2;vs=0.2;origin=@Location{x=0.5;y=51.5;z=109.5};fo=true;syo=0.35;tyo=1.7} @self
+  - particleline{particle=reddust;c=#00FF79;amount=3;db=0.2;hs=0.12;vs=0.12;origin=@Location{x=0.5;y=51.5;z=109.5};fo=true;syo=0.35;tyo=1.7} @self
+  - particleline{particle=reddust;c=#4AFF5C;amount=2;db=0.22;hs=0.05;vs=0.05;origin=@Location{x=0.5;y=51.5;z=109.5};fo=true;syo=0.35;tyo=1.7} @self
+
+Traghionspawn_BeamE:
+  Skills:
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=42;radius=1.1;y=0.2} @Location{x=30.5;y=51.5;z=79.5}
+  - particle{p=happyVillager;a=7;hs=0.3;vs=0.25;y=0.15} @Location{x=30.5;y=51.5;z=79.5}
+  - particleline{particle=reddust;c=#1caf2f;amount=3;db=0.18;hs=0.2;vs=0.2;origin=@Location{x=30.5;y=51.5;z=79.5};fo=true;syo=0.35;tyo=1.7} @self
+  - particleline{particle=reddust;c=#00FF79;amount=3;db=0.2;hs=0.12;vs=0.12;origin=@Location{x=30.5;y=51.5;z=79.5};fo=true;syo=0.35;tyo=1.7} @self
+  - particleline{particle=reddust;c=#4AFF5C;amount=2;db=0.22;hs=0.05;vs=0.05;origin=@Location{x=30.5;y=51.5;z=79.5};fo=true;syo=0.35;tyo=1.7} @self
+
+Traghion_NoHit:
+  Conditions:
+  - stance{s=skilling}
+  Skills:
+  - cancelEvent
+
+Traghion_Tide:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - setstance{s=skilling} @self
+  - skill{s=Traghion_Tell_Tide} @self
+  - delay 40
+  - sound{s=block.lava.ambient;volume=1.75;pitch=0.6} @self
+  - sound{s=entity.blaze.shoot;volume=0.9;pitch=0.5} @self
+  - sound{s=block.rooted_dirt.break;volume=1.2;pitch=0.55} @self
+  - particle{p=lava;a=22;hs=1.1;vs=0.4;y=0.35} @self
+  - particle{p=flame;a=24;hs=0.95;vs=0.5;y=1.05} @self
+  - particle{p=falling_lava;a=14;hs=0.8;vs=0.3;y=1.5} @self
+  - delay 16
+  - sound{s=block.lava.pop;volume=1.5;pitch=0.72} @self
+  - sound{s=entity.evoker.prepare_attack;volume=1.05;pitch=0.6} @self
+  - particlesphere{particle=reddust;c=#FF6A00;amount=80;radius=1.6;y=1} @self
+  - particle{p=lava;a=26;hs=1.3;vs=0.45;y=0.4} @self
+  - particle{p=flame;a=20;hs=1.0;vs=0.5;y=1.1} @self
+  - delay 16
+
+  - teleport{unsafe=true} @Location{x=0.5;y=32;z=79.5}
+  - sound{s=entity.enderman.teleport;volume=1.45;pitch=0.62} @Location{x=0.5;y=32;z=79.5}
+  - setstance{s=skilling} @self
+  - potion{type=SLOW;duration=360;level=99} @self
+  - potion{type=WEAKNESS;duration=360;level=99} @self
+  - potion{type=DAMAGE_RESISTANCE;duration=360;level=99} @self
+  - delay 20
+  - particlesphere{particle=reddust;c=#FF4500;amount=200;radius=2.6;y=4.2} @Location{x=0.5;y=32;z=79.5}
+  - particlesphere{particle=reddust;c=#FFD24A;amount=100;radius=1.5;y=3.6} @Location{x=0.5;y=32;z=79.5}
+  - particlesphere{particle=reddust;c=#FF6A00;amount=70;radius=2.8;y=4.0;repeat=22;repeatI=8} @Location{x=0.5;y=32;z=79.5}
+  - particlesphere{particle=reddust;c=#FFD24A;amount=50;radius=1.7;y=3.4;repeat=22;repeatI=8;delay=3} @Location{x=0.5;y=32;z=79.5}
+  - delay 8
+  - fakelightning{l=false} @Location{x=0.5;y=32;z=79.5}
+  - sound{s=entity.lightning_bolt.thunder;volume=1.15;pitch=1.15} @Location{x=0.5;y=32;z=79.5}
+  - sound{s=entity.generic.explode;volume=1.2;pitch=0.7} @Location{x=0.5;y=32;z=79.5}
+  - sound{s=block.lava.extinguish;volume=1.35;pitch=0.5} @Location{x=0.5;y=32;z=79.5}
+  - particle{p=lava;a=32;hs=1.4;vs=0.5;y=0.3} @Location{x=0.5;y=32;z=79.5}
+  - particle{p=flame;a=26;hs=1.1;vs=0.65;y=1.15} @Location{x=0.5;y=32;z=79.5}
+  - particle{p=largeexplode;a=3;hs=0.7;vs=0.3;y=0.7} @Location{x=0.5;y=32;z=79.5}
+  - randomskill{s=Traghion_Tide_A,Traghion_Tide_B,Traghion_Tide_C} @self
+
+  - delay 140
+  - skill{s=Traghion_Tide_WaveClose} @self
+  - delay 12
+  - skill{s=Traghion_Tide_WaveMid} @self
+  - delay 12
+  - skill{s=Traghion_Tide_WaveFar} @self
+  - delay 12
+  - skill{s=Traghion_Tide_WaveEdge} @self
+  - delay 8
+  - remove @Children
+  - remove @MobsInRadius{r=80;types=TraghionFonte}
+  - delay 30
+  - potionclear{type=SLOW} @self
+  - potionclear{type=WEAKNESS} @self
+  - potionclear{type=DAMAGE_RESISTANCE} @self
+  - delay 40
+  - setstance{s=neutral} @self
+
+  - skill{s=Traghion_Move} @self
+Traghion_Tide_WaveClose:
+  Skills:
+  - sound{s=entity.warden.sonic_charge;volume=1.0;pitch=0.7} @Location{x=0.5;y=33.6;z=79.5}
+  - sound{s=block.lava.pop;volume=1.6;pitch=0.5} @Location{x=0.5;y=33.6;z=79.5}
+  - particlesphere{particle=reddust;c=#FF6A00;amount=240;radius=10;y=1.4} @Location{x=0.5;y=33.6;z=79.5}
+  - particlesphere{particle=reddust;c=#FFD24A;amount=130;radius=9;y=1.4} @Location{x=0.5;y=33.6;z=79.5}
+  - particleline{particle=reddust;c=#FF6A00;amount=2;db=0.3;hs=0.1;vs=0.1;origin=@Location{x=0.5;y=33.6;z=79.5};fo=true;syo=0;tyo=0} @Ring{r=10;p=12;oy=1.4}
+  - particleline{particle=flame;amount=1;db=0.4;hs=0.1;vs=0.1;origin=@Location{x=0.5;y=33.6;z=79.5};fo=true;syo=0;tyo=0} @Ring{r=10;p=8;oy=1.6}
+  - particle{p=lava;a=8;hs=0.45;vs=0.2;y=0.35} @Ring{r=10;p=14;oy=1.5}
+  - particle{p=flame;a=7;hs=0.35;vs=0.25;y=0.5} @Ring{r=10;p=12;oy=1.7}
+  - delay 8
+  - skill{s=Traghion_Tide_DmgClose} @PIR{r=10}
+
+Traghion_Tide_WaveMid:
+  Skills:
+  - sound{s=entity.generic.explode;volume=1.4;pitch=0.58} @Location{x=0.5;y=33.6;z=79.5}
+  - sound{s=block.lava.ambient;volume=1.5;pitch=0.4} @Location{x=0.5;y=33.6;z=79.5}
+  - particlesphere{particle=reddust;c=#FFB000;amount=340;radius=20;y=1.4} @Location{x=0.5;y=33.6;z=79.5}
+  - particlesphere{particle=reddust;c=#FF6A00;amount=180;radius=18;y=1.4} @Location{x=0.5;y=33.6;z=79.5}
+  - particleline{particle=reddust;c=#FFB000;amount=2;db=0.34;hs=0.12;vs=0.12;origin=@Location{x=0.5;y=33.6;z=79.5};fo=true;syo=0;tyo=0} @Ring{r=20;p=14;oy=1.4}
+  - particleline{particle=flame;amount=1;db=0.46;hs=0.12;vs=0.12;origin=@Location{x=0.5;y=33.6;z=79.5};fo=true;syo=0;tyo=0} @Ring{r=20;p=9;oy=1.6}
+  - particle{p=lava;a=8;hs=0.55;vs=0.2;y=0.35} @Ring{r=20;p=16;oy=1.5}
+  - particle{p=flame;a=7;hs=0.45;vs=0.25;y=0.5} @Ring{r=20;p=14;oy=1.7}
+  - particle{p=largeexplode;a=1;hs=0.22;vs=0.12;y=0.45} @Ring{r=20;p=5;oy=1.6}
+  - delay 8
+  - skill{s=Traghion_Tide_DmgMid} @PIR{r=20}
+
+Traghion_Tide_WaveFar:
+  Skills:
+  - sound{s=entity.generic.explode;volume=1.55;pitch=0.48} @Location{x=0.5;y=33.6;z=79.5}
+  - sound{s=block.fire.extinguish;volume=1.35;pitch=0.32} @Location{x=0.5;y=33.6;z=79.5}
+  - particlesphere{particle=reddust;c=#FF4500;amount=400;radius=29;y=1.4} @Location{x=0.5;y=33.6;z=79.5}
+  - particlesphere{particle=reddust;c=#FF6A00;amount=220;radius=26;y=1.4} @Location{x=0.5;y=33.6;z=79.5}
+  - particleline{particle=reddust;c=#FF4500;amount=2;db=0.38;hs=0.14;vs=0.14;origin=@Location{x=0.5;y=33.6;z=79.5};fo=true;syo=0;tyo=0} @Ring{r=29;p=16;oy=1.4}
+  - particleline{particle=flame;amount=1;db=0.5;hs=0.14;vs=0.14;origin=@Location{x=0.5;y=33.6;z=79.5};fo=true;syo=0;tyo=0} @Ring{r=29;p=10;oy=1.6}
+  - particle{p=lava;a=9;hs=0.65;vs=0.2;y=0.35} @Ring{r=29;p=18;oy=1.5}
+  - particle{p=flame;a=8;hs=0.5;vs=0.25;y=0.5} @Ring{r=29;p=16;oy=1.7}
+  - particle{p=largeexplode;a=1;hs=0.28;vs=0.15;y=0.5} @Ring{r=29;p=6;oy=1.6}
+  - delay 8
+  - skill{s=Traghion_Tide_DmgFar} @PIR{r=29}
+
+Traghion_Tide_WaveEdge:
+  Skills:
+  - sound{s=entity.generic.explode;volume=1.8;pitch=0.36} @Location{x=0.5;y=33.6;z=79.5}
+  - sound{s=entity.warden.sonic_boom;volume=0.8;pitch=0.65} @Location{x=0.5;y=33.6;z=79.5}
+  - particlesphere{particle=reddust;c=#FF6A00;amount=480;radius=38;y=1.4} @Location{x=0.5;y=33.6;z=79.5}
+  - particlesphere{particle=reddust;c=#FFB000;amount=260;radius=35;y=1.4} @Location{x=0.5;y=33.6;z=79.5}
+  - particleline{particle=reddust;c=#FF6A00;amount=2;db=0.4;hs=0.14;vs=0.14;origin=@Location{x=0.5;y=33.6;z=79.5};fo=true;syo=0;tyo=0} @Ring{r=38;p=18;oy=1.4}
+  - particleline{particle=flame;amount=1;db=0.52;hs=0.14;vs=0.14;origin=@Location{x=0.5;y=33.6;z=79.5};fo=true;syo=0;tyo=0} @Ring{r=38;p=12;oy=1.6}
+  - particle{p=lava;a=10;hs=0.75;vs=0.2;y=0.35} @Ring{r=38;p=20;oy=1.5}
+  - particle{p=flame;a=9;hs=0.6;vs=0.25;y=0.5} @Ring{r=38;p=16;oy=1.7}
+  - particle{p=largeexplode;a=2;hs=0.32;vs=0.18;y=0.55} @Ring{r=38;p=7;oy=1.6}
+  - delay 8
+  - skill{s=Traghion_Tide_DmgEdge} @PIR{r=38}
+
+Traghion_Tide_A:
+  Skills:
+  - sound{s=entity.player.splash.high_speed;volume=1.1;pitch=0.7} @self
+  - summon{type=TraghionFonte;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=-25.5;y=33;z=78.5}
+  - summon{type=TraghionFonte;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=-26.5;y=33;z=74.5}
+
+Traghion_Tide_B:
+  Skills:
+  - sound{s=entity.player.splash.high_speed;volume=1.1;pitch=0.7} @self
+  - summon{type=TraghionFonte;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=1.5;y=33;z=105.5}
+  - summon{type=TraghionFonte;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=-2.5;y=33;z=106.5}
+
+Traghion_Tide_C:
+  Skills:
+  - sound{s=entity.player.splash.high_speed;volume=1.1;pitch=0.7} @self
+  - summon{type=TraghionFonte;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=29.5;y=33;z=76.5}
+  - summon{type=TraghionFonte;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=26.5;y=33;z=82.5}
+
+Traghion_Tide_DmgClose:
+  Skills:
+  - damage{amount=31;ignorearmor=false;pkb=true}
+  - throw{velocity=0.1;velocityY=3.6}
+
+Traghion_Tide_DmgMid:
+  TargetConditions:
+  - distance{d=>10} true
+  Skills:
+  - damage{amount=54;ignorearmor=false;pkb=true}
+  - ignite{ticks=50}
+  - throw{velocity=1;velocityY=3.9}
+
+Traghion_Tide_DmgFar:
+  TargetConditions:
+  - distance{d=>20} true
+  Skills:
+  - damage{amount=85;ignorearmor=false;pkb=true}
+  - ignite{ticks=80}
+  - throw{velocity=1;velocityY=4.2}
+
+Traghion_Tide_DmgEdge:
+  TargetConditions:
+  - distance{d=>29} true
+  Skills:
+  - damage{amount=125;ignorearmor=true;pkb=true}
+  - ignite{ticks=120}
+  - throw{velocity=0.12;velocityY=4.6}
+
+TraghionFonte_Pulse:
+  CancelIfNoTargets: false
+  Skills:
+  - particlesphere{particle=reddust;c=#3D9EFF;amount=16;radius=0.85;y=0.9} @self
+  - particle{p=bubble_pop;a=8;hs=0.35;vs=0.25;y=1.0} @self
+  - particle{p=splash;a=6;hs=0.3;vs=0.2;y=0.2} @self
+
+TraghionFonte_Gift:
+  CancelIfNoTargets: false
+  Skills:
+  - potion{type=DAMAGE_RESISTANCE;duration=200;level=4} @trigger
+  - sound{s=block.beacon.activate;volume=0.9;pitch=1.35} @trigger
+  - sound{s=entity.player.splash;volume=0.8;pitch=1.2} @trigger
+  - particlesphere{particle=reddust;c=#7EC8FF;amount=40;radius=1.2;y=1} @self
+  - particle{p=bubble_pop;a=18;hs=0.5;vs=0.35;y=0.8} @self
+
+# Arcs: 4 colonne, 4 salve di parabole. Land = sphere + 12 raggi 360/30.
+Traghion_Arcs:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - setstance{s=skilling} @self
+  - skill{s=Traghion_Tell_Arcs} @self
+  - delay 40
+  - sound{s=entity.evoker.prepare_attack;volume=1.4;pitch=0.65;repeat=3;repeatI=20} @self
+  - particlesphere{particle=reddust;c=#00FF79;radius=2;amount=70;y=0.8;repeat=3;repeatI=20} @self
+  - delay 60
+  - teleport{unsafe=true} @Location{x=0.5;y=33;z=79.5}
+  - potion{type=SLOW;duration=300;level=99} @self
+  - potion{type=WEAKNESS;duration=300;level=99} @self
+  - skill{s=Traghion_Still} @self
+  - potion{type=DAMAGE_RESISTANCE;duration=300;level=99} @self
+  - sound{s=entity.evoker.prepare_attack;volume=1.4;pitch=0.65;repeat=3;repeatI=20} @self
+  - particlesphere{particle=reddust;c=#00FF79;radius=2;amount=70;y=0.8;repeat=3;repeatI=20} @self
+  - delay 60
+  - remove @MobsInRadius{r=80;types=TraghionArciere}
+  - remove @MobsInRadius{r=80;types=TraghionArcBurst}
+  - summon{type=TraghionArciere;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=10.5;y=38;z=89.5}
+  - summon{type=TraghionArciere;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=-9.5;y=38;z=89.5}
+  - summon{type=TraghionArciere;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=-9.5;y=38;z=69.5}
+  - summon{type=TraghionArciere;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=10.5;y=38;z=69.5}
+  - delay 10
+  - state{s=throw;li=5;lo=5} @self
+  - skill{s=Traghion_Arc_Volley} @self
+  - delay 20
+  - skill{s=Traghion_Arc_Volley} @self
+  - delay 20
+  - skill{s=Traghion_Arc_Volley} @self
+  - delay 20
+  - skill{s=Traghion_Arc_Volley} @self
+  - delay 100
+  - remove @MobsInRadius{r=120;types=TraghionArciere}
+  - remove @MobsInRadius{r=120;types=TraghionArcBurst}
+  - delay 30
+  - potionclear{type=SLOW} @self
+  - potionclear{type=WEAKNESS} @self
+  - potionclear{type=DAMAGE_RESISTANCE} @self
+  - delay 40
+  - setstance{s=neutral} @self
+
+  - skill{s=Traghion_Move} @self
+Traghion_Arc_Volley:
+  CancelIfNoTargets: false
+  Skills:
+  - signal{s=TRAGHION_ARC} @MobsInRadius{r=80;types=TraghionArciere}
+
+Traghion_Arc_Fire:
+  CancelIfNoTargets: false
+  Skills:
+  - sound{s=entity.blaze.shoot;volume=1.15;pitch=0.7} @self
+  - particlesphere{particle=reddust;c=#00FF79;amount=20;radius=0.55;y=0.2} @self
+  - skill{s=Traghion_Arc_Shot} @MobsInRadius{r=80;types=Traghion}
+
+Traghion_Arc_Shot:
+  CancelIfNoTargets: false
+  Skills:
+  - projectile{onTick=Traghion_Arc_Tick;onHitBlock=Traghion_Arc_Land;onEnd=Traghion_Arc_Land;v=20;i=1;vO=1.73;hR=1.3;vR=1.3;g=1.7;sE=false;sB=true;ham=true;syo=1.2;sfo=0;tyo=6;mr=48;md=50} @RandomLocationsNearTarget{a=1;r=28;minradius=8}
+
+Traghion_Arc_Tick:
+  Skills:
+  - particle{p=reddust;c=#00FF79;a=4;hs=0.06;vs=0.06} @origin
+  - particle{p=reddust;c=#4AFF5C;a=3;hs=0.08;vs=0.08} @origin
+  - particle{p=happyVillager;a=2;hs=0.08;vs=0.08} @origin
+  - particle{p=totem;a=1;hs=0.04;vs=0.04} @origin
+
+Traghion_Arc_Land:
+  CancelIfNoTargets: false
+  Skills:
+  - sound{s=entity.generic.explode;volume=1.1;pitch=1.1;repeat=3;repeatI=20} @origin
+  - particlesphere{particle=reddust;c=#00FF79;radius=1;amount=36;y=0.5;repeat=3;repeatI=20} @origin
+  - summon{type=TraghionArcBurst;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=false} @origin
+  - delay 60
+  - damage{amount=27;ignorearmor=false;pkb=true} @PlayersNearOrigin{r=2.4}
+
+# Snap Y al pavimento arena (32.6) così non spawnano nel vuoto, poi 12 raggi.
+Traghion_Arc_Burst_Start:
+  CancelIfNoTargets: false
+  Skills:
+  - teleport{unsafe=true} @Location{x=<caster.l.x>;y=32.6;z=<caster.l.z>}
+  - delay 1
+  - skill{s=Traghion_Arc_Rays} @self
+
+# 12 raggi rasoterra, 30°. Wiki HugSurface: seguono il pavimento (sale il blocco → sale il raggio).
+Traghion_Arc_Rays:
+  CancelIfNoTargets: false
+  Skills:
+  - sound{s=entity.blaze.shoot;volume=1.1;pitch=0.65} @self
+  - projectile{onTick=Traghion_Arc_Ray_Tick;onHit=Traghion_Arc_Ray_Hit;v=16;i=1;g=0;hR=0.8;vR=0.6;hp=true;hnp=false;mr=60;md=80;par=false;syo=0.45;sfo=0;tyo=0.45;hugSurface=true;hfs=0.45;mch=20;mdh=20;stopAtBlock=false;stopAtEntity=false;requireLineOfSight=false;highAccuracyMode=false} @Ring{r=60;p=12;oy=0.45}
+  - delay 80
+  - remove @self
+
+Traghion_Arc_Ray_Tick:
+  Skills:
+  - particle{p=reddust;c=#00FF79;a=2;hs=0.02;vs=0.02} @origin
+
+Traghion_Arc_Ray_Hit:
+  Skills:
+  - sound{s=entity.iron_golem.attack;volume=0.55;pitch=0.9}
+  - damage{amount=36;ignorearmor=false;pkb=true}
+
+# Telegraph per skill: windup 2s (delay 40) con particelle + suono dedicati.
+Traghion_Tell_Tide:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=block.lava.pop;volume=1.4;pitch=0.6} @self
+  - sound{s=entity.elder_guardian.curse;volume=1.1;pitch=1.3;delay=20} @self
+  - particlering{particle=reddust;c=#FF6A00;amount=4;radius=2.6;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#FFD24A;amount=3;r=1.8;points=16;t=40;i=1;vy=24;oy=1.3} @self
+  - particle{p=lava;a=14;hs=0.8;vs=0.5;y=1.2;repeat=4;repeatInterval=10} @self
+
+Traghion_Tell_Arcs:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=entity.skeleton.shoot;volume=1.4;pitch=0.5} @self
+  - sound{s=item.crossbow.loading_start;volume=1.1;pitch=0.6;delay=20} @self
+  - particlering{particle=reddust;c=#00FF79;amount=4;radius=2.0;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#FFFFFF;amount=3;r=1.4;points=16;t=40;i=1;vy=24;oy=1.3} @self
+  - particle{p=crit;a=14;hs=0.8;vs=0.5;y=1.2;repeat=4;repeatInterval=10} @self
+
+# Traghion – cerchi via armor stand (come Sylvaron): danno/slow con @PIR funzionante.
+# Verdi = 12 HP ignore armor. Blu = slow.
+
+Traghion_Puddles:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - setstance{s=skilling} @self
+  - skill{s=Traghion_Tell_Puddles} @self
+  - delay 40
+  - skill{s=Traghion_Still} @self
+  - potion{type=SLOW;duration=260;level=99} @self
+  - potion{type=WEAKNESS;duration=260;level=99} @self
+  - potion{type=DAMAGE_RESISTANCE;duration=260;level=99} @self
+  - sound{s=entity.enderman.teleport;volume=1.2;pitch=0.65} @self
+  - teleport{unsafe=true} @Location{x=0.5;y=33;z=79.5}
+  - particlesphere{particle=reddust;c=#00FF79;amount=70;radius=1.8;y=1} @self
+  - delay 10
+  - skill{s=Traghion_Puddle_Wave} @self
+  - delay 36
+  - skill{s=Traghion_Puddle_Wave} @self
+  - delay 36
+  - skill{s=Traghion_Puddle_Wave} @self
+  - delay 36
+  - skill{s=Traghion_Puddle_Wave} @self
+  - delay 36
+  - skill{s=Traghion_Puddle_Wave} @self
+  - delay 36
+  - skill{s=Traghion_Puddle_Wave} @self
+  - delay 40
+  - remove @MobsInRadius{r=80;types=TraghionPuddle}
+  - remove @MobsInRadius{r=80;types=TraghionPuddleSlow}
+  - potionclear{type=SLOW} @self
+  - potionclear{type=WEAKNESS} @self
+  - potionclear{type=DAMAGE_RESISTANCE} @self
+  - skill{s=Traghion_Move} @self
+  - delay 40
+  - setstance{s=neutral} @self
+
+Traghion_Puddle_Wave:
+  Skills:
+  - sound{s=block.grass.break;volume=1.1;pitch=0.7} @self
+  - summon{type=TraghionPuddle;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=false} @targetlocation
+  - summon{type=TraghionPuddle;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=false} @RandomLocationsNearTargets{a=14;r=22;minradius=1;spacing=2.4;onsurface=false}
+  - summon{type=TraghionPuddle;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=false} @RandomLocationsNearCaster{a=10;r=18;minradius=2;spacing=2.4;onsurface=false}
+  - summon{type=TraghionPuddleSlow;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=false} @RandomLocationsNearTargets{a=8;r=20;minradius=2;spacing=2.6;onsurface=false}
+
+# Boom verde: telegraph poi danno. AS → @PlayersNearOrigin (come Arc_Land).
+Traghion_Puddle_Boom:
+  CancelIfNoTargets: false
+  Skills:
+  - teleport{unsafe=true} @Location{x=<caster.l.x>;y=32.6;z=<caster.l.z>}
+  - particlering{particle=reddust;c=#4AFF5C;amount=6;radius=4.6;points=40;y=0.2} @self
+  - delay 5
+  - particlering{particle=reddust;c=#00FF79;amount=6;radius=4.6;points=40;y=0.2} @self
+  - delay 5
+  - particlering{particle=reddust;c=#1caf2f;amount=7;radius=4.6;points=44;y=0.2} @self
+  - delay 4
+  - sound{s=block.azalea.break;volume=1.05;pitch=0.75} @self
+  - particlering{particle=reddust;c=#4AFF5C;amount=7;radius=4.8;points=48;y=0.25} @self
+  - particle{p=reddust;c=#00FF07;a=16;hs=0.7;vs=0.2;y=0.35} @self
+  - damage{amount=12;ignorearmor=true;pkb=true} @PlayersNearOrigin{r=4.8}
+  - delay 2
+  - remove @self
+
+# Boom blu: telegraph poi slow.
+Traghion_PuddleSlow_Boom:
+  CancelIfNoTargets: false
+  Skills:
+  - teleport{unsafe=true} @Location{x=<caster.l.x>;y=32.6;z=<caster.l.z>}
+  - particlering{particle=reddust;c=#3D9EFF;amount=6;radius=5.2;points=44;y=0.2} @self
+  - delay 5
+  - particlering{particle=reddust;c=#7EC8FF;amount=6;radius=5.2;points=44;y=0.2} @self
+  - delay 5
+  - particlering{particle=reddust;c=#3D9EFF;amount=7;radius=5.2;points=48;y=0.2} @self
+  - delay 4
+  - sound{s=block.bubble_column.whirlpool_inside;volume=0.9;pitch=0.8} @self
+  - particlering{particle=reddust;c=#7EC8FF;amount=7;radius=5.4;points=52;y=0.25} @self
+  - particle{p=splash;a=14;hs=0.8;vs=0.25;y=0.35} @self
+  - potion{type=SLOW;duration=100;level=3} @PlayersNearOrigin{r=5.4}
+  - delay 2
+  - remove @self
+
+# Telegraph per skill: windup 2s (delay 40) con particelle + suono dedicati.
+Traghion_Tell_Puddles:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=block.bubble_column.whirlpool_inside;volume=1.4;pitch=0.7} @self
+  - sound{s=entity.evoker.cast_spell;volume=1.1;pitch=0.8;delay=20} @self
+  - particlering{particle=reddust;c=#1caf2f;amount=4;radius=3.0;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#3DA5FF;amount=3;r=2.1;points=16;t=40;i=1;vy=24;oy=1.3} @self
+  - particle{p=bubble_pop;a=14;hs=0.8;vs=0.5;y=1.2;repeat=4;repeatInterval=10} @self
+
+# Traghion – 4 minion heal (si muovono, 0 danno) + 2 torrette invulnerabili.
+# Heal: spawn random attorno al boss, evitano lava. Uccidili o curano il boss.
+
+Traghion_Minions:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - setstance{s=skilling} @self
+  - skill{s=Traghion_Tell_Minions} @self
+  - delay 40
+  - potion{type=SLOW;duration=280;level=99} @self
+  - potion{type=WEAKNESS;duration=280;level=99} @self
+  - potion{type=DAMAGE_RESISTANCE;duration=280;level=99} @self
+  - sound{s=block.beacon.activate;volume=1.25;pitch=0.65} @self
+  - sound{s=block.rooted_dirt.break;volume=1.3;pitch=0.5} @self
+  - teleport{unsafe=true} @Location{x=0.5;y=32;z=79.5}
+  - skill{s=Traghion_Still} @self
+  - particlesphere{particle=reddust;c=#00FF79;amount=80;radius=2;y=1} @self
+  - summon{type=TraghionTurretA;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=18;y=44;z=95}
+  - summon{type=TraghionTurretB;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=-21;y=48;z=97}
+  - summon{type=TraghionHeal;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @RandomLocationsNearCaster{a=4;r=16;minradius=6;spacing=6;onsurface=false}
+  - delay 200
+  - skill{s=Traghion_Heal_Harvest} @self
+  - delay 20
+  - remove @MobsInRadius{r=80;types=TraghionHeal}
+  - remove @MobsInRadius{r=80;types=TraghionTurretA}
+  - remove @MobsInRadius{r=80;types=TraghionTurretB}
+  - delay 30
+  - potionclear{type=SLOW} @self
+  - potionclear{type=WEAKNESS} @self
+  - potionclear{type=DAMAGE_RESISTANCE} @self
+  - delay 40
+  - skill{s=Traghion_Move} @self
+  - setstance{s=neutral} @self
+  # Dopo i minion il boss si muove/attacca normale, ma Traghion_Random aspetta ~7s in più.
+  - setvariable{var=caster.tragh_wait;type=INTEGER;value=1} @self
+  - delay 140
+  - setvariable{var=caster.tragh_wait;type=INTEGER;value=0} @self
+
+Traghion_Heal_Harvest:
+  Skills:
+  - sound{s=block.beacon.power_select;volume=1.25;pitch=1.05} @self ?mobsInRadius{types=TraghionHeal;amount=1to4;r=80}
+  - particlesphere{particle=reddust;c=#00FF79;amount=80;radius=2;y=1} @self ?mobsInRadius{types=TraghionHeal;amount=1to4;r=80}
+  - heal{amount=100} @self ?mobsInRadius{types=TraghionHeal;amount=1to4;r=80}
+  - setvariable{var=caster.tragh_last;type=DOUBLE;value=<caster.hp>} @self ?mobsInRadius{types=TraghionHeal;amount=1to4;r=80}
+  - heal{amount=100} @self ?mobsInRadius{types=TraghionHeal;amount=2to4;r=80}
+  - setvariable{var=caster.tragh_last;type=DOUBLE;value=<caster.hp>} @self ?mobsInRadius{types=TraghionHeal;amount=2to4;r=80}
+  - heal{amount=100} @self ?mobsInRadius{types=TraghionHeal;amount=3to4;r=80}
+  - setvariable{var=caster.tragh_last;type=DOUBLE;value=<caster.hp>} @self ?mobsInRadius{types=TraghionHeal;amount=3to4;r=80}
+  - heal{amount=100} @self ?mobsInRadius{types=TraghionHeal;amount=4;r=80}
+  - setvariable{var=caster.tragh_last;type=DOUBLE;value=<caster.hp>} @self ?mobsInRadius{types=TraghionHeal;amount=4;r=80}
+
+TraghionHeal_Pulse:
+  Skills:
+  - particlesphere{particle=reddust;c=#00FF79;amount=18;radius=0.9;y=0.7} @self
+
+TraghionHeal_Pop:
+  Skills:
+  - sound{s=block.azalea.break;volume=1.0;pitch=0.85} @self
+  - particle{p=reddust;c=#00FF79;a=10;hs=0.3;vs=0.25;y=0.5} @self
+
+# Se spawnano/camminano sulla lava, li sposta su suolo sicuro. Teleport, non spreadplayers: il feedback finiva in chat.
+TraghionHeal_Unlava:
+  Conditions:
+  - onblock{t=LAVA,MAGMA_BLOCK} true
+  Skills:
+  - teleport{unsafe=false;sh=12;sv=1} @Location{x=0.5;y=33;z=79.5}
+
+TraghionHeal_InLava:
+  Conditions:
+  - inblock{t=LAVA} true
+  Skills:
+  - teleport{unsafe=false;sh=12;sv=1} @Location{x=0.5;y=33;z=79.5}
+
+TraghionHeal_Place:
+  Skills:
+  - delay 2
+  - teleport{unsafe=false;sh=14;sv=1} @Location{x=0.5;y=33;z=79.5}
+
+Traghion_Turret_Tick:
+  Skills:
+  - particle{p=reddust;c=#00FF79;a=4;hs=0.04;vs=0.04} @origin
+  - particle{p=reddust;c=#4AFF5C;a=2;hs=0.08;vs=0.08} @origin
+
+Traghion_Turret_Hit:
+  Skills:
+  - sound{s=entity.iron_golem.attack;volume=0.85;pitch=1.1}
+  - particle{p=reddust;c=#00FF79;a=8;hs=0.2;vs=0.16;y=1}
+  - damage{amount=12;ignorearmor=false;pkb=true}
+
+Traghion_Turret_Pop:
+  Skills:
+  - sound{s=block.azalea.break;volume=1.0;pitch=0.7} @self
+  - particle{p=reddust;c=#00FF79;a=8;hs=0.28;vs=0.22;y=0.5} @self
+
+Traghion_Cleanup:
+  Skills:
+  - remove @MobsInRadius{r=80;types=TraghionHeal}
+  - remove @MobsInRadius{r=80;types=TraghionTurretA}
+  - remove @MobsInRadius{r=80;types=TraghionTurretB}
+  - remove @MobsInRadius{r=80;types=TraghionPuddle}
+  - remove @MobsInRadius{r=80;types=TraghionPuddleSlow}
+  - remove @MobsInRadius{r=80;types=TraghionFonte}
+  - remove @MobsInRadius{r=80;types=TraghionArciere}
+  - remove @MobsInRadius{r=80;types=TraghionArcBurst}
+
+# Telegraph per skill: windup 2s (delay 40) con particelle + suono dedicati.
+Traghion_Tell_Minions:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=entity.zombie_villager.converted;volume=1.4;pitch=0.7} @self
+  - sound{s=block.conduit.activate;volume=1.1;pitch=1.0;delay=20} @self
+  - particlering{particle=reddust;c=#00FF79;amount=4;radius=2.4;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#3DA5FF;amount=3;r=1.7;points=16;t=40;i=1;vy=24;oy=1.3} @self
+  - particle{p=splash;a=14;hs=0.8;vs=0.5;y=1.2;repeat=4;repeatInterval=10} @self
+
+Traghion_Hold:
+  Skills:
+  - setAI{ai=false} @self
+  - velocity{mode=SET;velocityx=0;velocityy=0;velocityz=0} @self
+
+Traghion_Still:
+  Skills:
+  - setvariable{var=caster.boss_hold;type=INTEGER;value=1} @self
+  - skill{s=Traghion_Hold} @self
+  - defaultstate{mid=experience_golem;type=walk;state=idle} @self
+  - state{s=walk;r=true} @self
+
+Traghion_Move:
+  Skills:
+  - setvariable{var=caster.boss_hold;type=INTEGER;value=0} @self
+  - defaultstate{mid=experience_golem;type=walk;state=walk} @self
+  - setAI{ai=true} @self

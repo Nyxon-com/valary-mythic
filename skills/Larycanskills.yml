@@ -1,0 +1,435 @@
+# FX combat Larycan (HitSwing / GotHit / IdleAura / SkillTell)
+# --- LARYCAN (#FF2A2A / #FF7A3C) ---
+Larycan_HitSwing:
+  Skills:
+  - sound{s=entity.player.attack.sweep;volume=1.0;pitch=0.5} @target
+  - sound{s=entity.blaze.shoot;volume=0.65;pitch=0.85} @target
+  - sound{s=block.fire.extinguish;volume=0.4;pitch=1.6} @target
+  - skill{s=Larycan_Swing} @self
+  - particle{p=crit;a=10;hs=0.35;vs=0.25;y=1.2} @target
+  - particle{p=flame;a=8;hs=0.35;vs=0.2;y=1.15} @target
+  - particle{p=reddust;c=#FF2A2A;a=16;hs=0.5;vs=0.25;s=1.15;y=1.2} @target
+  - particle{p=lava;a=3;hs=0.25;vs=0.12;y=0.95} @target
+
+Larycan_Swing:
+  Skills:
+  - particle{p=reddust;c=#FF2A2A;a=4;hs=0.05;vs=0.05} @forward{f=0.7;rot=0;uo=2.15;lockpitch=true}
+  - particle{p=reddust;c=#FF7A3C;a=4;hs=0.05;vs=0.05} @forward{f=1.25;rot=0;uo=1.85;lockpitch=true}
+  - particle{p=reddust;c=#FF2A2A;a=5;hs=0.05;vs=0.05} @forward{f=1.7;rot=0;uo=1.25;lockpitch=true}
+  - particle{p=reddust;c=#FF7A3C;a=4;hs=0.05;vs=0.05} @forward{f=1.25;rot=0;uo=0.7;lockpitch=true}
+  - particle{p=reddust;c=#FF2A2A;a=4;hs=0.05;vs=0.05} @forward{f=0.7;rot=0;uo=0.3;lockpitch=true}
+
+Larycan_GotHit:
+  Skills:
+  - sound{s=entity.blaze.hurt;volume=0.55;pitch=0.85} @self
+  - sound{s=block.netherrack.hit;volume=0.5;pitch=1.2} @self
+  - particle{p=reddust;c=#FF2A2A;a=14;hs=0.5;vs=0.6;s=1.15;y=1.4} @self
+  - particle{p=reddust;c=#FF7A3C;a=8;hs=0.35;vs=0.45;s=0.95;y=1.2} @self
+  - particle{p=flame;a=8;hs=0.35;vs=0.4;y=1.35} @self
+  - particle{p=crit;a=6;hs=0.35;vs=0.4;y=1.5} @self
+  - particlering{particle=reddust;c=#FF7A3C;amount=2;radius=0.9;points=14;y=1.35} @self
+
+Larycan_IdleAura:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - particlering{particle=reddust;c=#FF2A2A;amount=2;radius=1.7;points=24;y=0.14} @self
+  - particle{p=flame;a=3;hs=0.35;vs=0.25;y=1.2} @self
+  - particle{p=smoke;a=2;hs=0.25;vs=0.2;y=1.4} @self
+
+Larycan_SkillTell:
+  Skills:
+  - sound{s=entity.blaze.ambient;volume=1.0;pitch=0.7} @self
+  - sound{s=block.beacon.activate;volume=0.85;pitch=0.85} @self
+  - particlering{particle=reddust;c=#FF7A3C;amount=6;radius=2.2;points=34;y=0.15} @self
+  - particleorbital{particle=reddust;c=#FF2A2A;amount=4;r=1.8;points=16;t=20;i=1;vy=26;oy=1.4} @self
+  - particle{p=flame;a=16;hs=0.7;vs=0.4;y=1.1} @self
+
+# Larycan – spawn. Raggi rossi grossi, restano finché il boss non si muove.
+
+Larycanspawn:
+  Skills:
+  - setstance{s=spawning} @self
+  - skill{s=Larycan_Still} @self
+  - potion{type=SLOW;duration=400;level=99} @self
+  - sound{s=block.fire.ambient;volume=1.2;pitch=0.6} @self
+  - skill{s=Larycan_Line;sx=24;sy=121;sz=22;tx=13;ty=119;tz=27;repeat=50;repeatInterval=5} @self
+  - skill{s=Larycan_Line;sx=24;sy=121;sz=22;tx=13;ty=119;tz=16;repeat=50;repeatInterval=5} @self
+  - delay 14
+  - skill{s=Larycan_Line;sx=8;sy=121;sz=5;tx=13;ty=119;tz=16;repeat=48;repeatInterval=5} @self
+  - skill{s=Larycan_Line;sx=8;sy=121;sz=5;tx=2;ty=119;tz=16;repeat=48;repeatInterval=5} @self
+  - delay 14
+  - skill{s=Larycan_Line;sx=-9;sy=121;sz=21;tx=2;ty=119;tz=16;repeat=46;repeatInterval=5} @self
+  - skill{s=Larycan_Line;sx=-9;sy=121;sz=21;tx=2;ty=119;tz=27;repeat=46;repeatInterval=5} @self
+  - delay 14
+  - skill{s=Larycan_Line;sx=7;sy=121;sz=38;tx=2;ty=119;tz=27;repeat=44;repeatInterval=5} @self
+  - skill{s=Larycan_Line;sx=7;sy=121;sz=38;tx=13;ty=119;tz=27;repeat=44;repeatInterval=5} @self
+  - delay 16
+  - skill{s=Larycan_Line;sx=13;sy=119;sz=27;tx=8;ty=120;tz=22;repeat=40;repeatInterval=5} @self
+  - skill{s=Larycan_Line;sx=13;sy=119;sz=16;tx=8;ty=120;tz=22;repeat=40;repeatInterval=5} @self
+  - skill{s=Larycan_Line;sx=2;sy=119;sz=16;tx=8;ty=120;tz=22;repeat=40;repeatInterval=5} @self
+  - skill{s=Larycan_Line;sx=2;sy=119;sz=27;tx=8;ty=120;tz=22;repeat=40;repeatInterval=5} @self
+  - delay 16
+  - skill{s=Larycan_Line;sx=8;sy=120;sz=22;tx=8;ty=105;tz=22;repeat=36;repeatInterval=5} @self
+  - delay 20
+  - fakelightning @self
+  - sound{s=entity.lightning_bolt.thunder;volume=1.5;pitch=0.75} @self
+  - sound{s=entity.lightning_bolt.impact;volume=1.3;pitch=0.9} @self
+  - sound{s=entity.blaze.shoot;volume=1.2;pitch=0.55} @self
+  - particlesphere{particle=reddust;c=#FF2A2A;amount=180;radius=2.2;y=1} @self
+  - particlesphere{particle=reddust;c=#FF7A3C;amount=90;radius=1.4;y=1} @self
+  - particlering{particle=reddust;c=#FF2A2A;amount=10;radius=2.6;points=48;y=0.2} @self
+  - particleorbital{particle=reddust;c=#FF7A3C;amount=5;r=2.0;points=18;t=40;i=1;vy=22;oy=1.3} @self
+  - particle{p=flame;a=40;hs=1.0;vs=0.6;y=1.1} @self
+  - particle{p=lava;a=18;hs=0.7;vs=0.35;y=0.4} @self
+  - delay 16
+  - skill{s=Larycan_Move} @self
+  - setstance{s=neutral} @self
+  - potionclear{type=SLOW} @self
+
+Larycan_Line:
+  Conditions:
+  - stance{s=spawning}
+  Skills:
+  - particleline{particle=reddust;c=#FF2A2A;amount=6;db=0.35;hs=0.22;vs=0.22;origin=@Location{x=<skill.sx>;y=<skill.sy>;z=<skill.sz>};fo=true;syo=0;tyo=0} @Location{x=<skill.tx>;y=<skill.ty>;z=<skill.tz>}
+  - particleline{particle=reddust;c=#FF7A3C;amount=3;db=0.45;hs=0.12;vs=0.12;origin=@Location{x=<skill.sx>;y=<skill.sy>;z=<skill.sz>};fo=true;syo=0;tyo=0} @Location{x=<skill.tx>;y=<skill.ty>;z=<skill.tz>}
+  - particlesphere{particle=reddust;c=#FF2A2A;amount=24;radius=0.55;y=0.15} @Location{x=<skill.tx>;y=<skill.ty>;z=<skill.tz>}
+
+# Wiki randomskill: ignora le skill in cooldown o con le condizioni fallite.
+Larycan_Random:
+  Conditions:
+  - stance{s=neutral}
+  - healthpercent{p=<97%} true
+  Skills:
+  - skill{s=Larycan_SkillTell} @self
+  - randomskill{s=Larycan_Salti,Larycan_Minionsave,Larycan_Ventola,Larycan_Raggi} @target
+
+Larycan_Salti:
+  Conditions:
+  - stance{s=neutral}
+  Cooldown: 6
+  Skills:
+  - setstance{s=skilling} @self
+  - state{s=moon_jump} @self
+  - skill{s=Larycan_Tell_Salti} @self
+  - delay 40
+  - potion{type=SLOW;duration=170;level=6} @self
+  - potion{type=DAMAGE_RESISTANCE;duration=210;level=3} @self
+  - sound{s=entity.blaze.ambient;volume=1.3;pitch=0.65} @self
+  - particlesphere{particle=reddust;c=#FF2A2A;amount=260;radius=2.4;y=1} @self
+  - particlering{particle=reddust;c=#FF7A3C;amount=6;radius=2.6;points=42;y=0.2} @self
+  - delay 18
+  - skill{s=Larycan_Salto;d=82} @target
+  - delay 36
+  - skill{s=Larycan_Salto;d=130} @target
+  - delay 36
+  - skill{s=Larycan_Salto;d=190} @target
+  - delay 120
+  - potionclear{type=SLOW} @self
+  - potionclear{type=DAMAGE_RESISTANCE} @self
+  - setstance{s=neutral} @self
+
+Larycan_Salto:
+  Skills:
+  - look @target
+  - sound{s=entity.goat.long_jump;volume=1.1;pitch=0.9} @self
+  - jump{velocity=1.55} @self
+  - delay 12
+  - look @target
+  - sound{s=entity.goat.long_jump;volume=1.1;pitch=0.65} @self
+  - setvariable{var=caster.salto_landed;type=INTEGER;value=0} @self
+  - setvariable{var=caster.salto_dmg;type=INTEGER;value=<skill.d>} @self
+  - leap{velocity=130} @target
+  - delay 6
+  - skill{s=Larycan_Salto_WaitLand;repeat=50;repeatInterval=1} @self
+
+# Aspetta che tocchi terra, poi boom immediato (una sola volta).
+Larycan_Salto_WaitLand:
+  Conditions:
+  - variableEquals{var=caster.salto_landed;value=0}
+  - onground true
+  Skills:
+  - setvariable{var=caster.salto_landed;type=INTEGER;value=1} @self
+  - skill{s=Larycan_Salto_Boom} @self
+
+Larycan_Salto_Boom:
+  Skills:
+  - sound{s=entity.generic.explode;volume=0.85;pitch=1.05} @self
+  - particlering{particle=reddust;c=#FF2A2A;amount=10;radius=6;points=72;y=0.15} @self
+  - particlering{particle=reddust;c=#FF7A3C;amount=6;radius=4;points=52;y=0.4} @self
+  - damage{amount=<caster.var.salto_dmg>;ignorearmor=false;pkb=true} @PIR{r=6}
+
+# 4 minion agli angoli, 70 a colpo ogni 5s per 5 volte. La scorta tiene in vita chi le sta vicino.
+Larycan_Minionsave:
+  Conditions:
+  - stance{s=neutral}
+  Cooldown: 6
+  Skills:
+  - setstance{s=skilling} @self
+  - skill{s=Larycan_Tell_Minionsave} @self
+  - delay 40
+  - teleport{unsafe=true} @Location{x=8;y=105;z=22}
+  - skill{s=Larycan_Still} @self
+  - potion{type=SLOW;duration=530;level=99} @self
+  - potion{type=DAMAGE_RESISTANCE;duration=610;level=3} @self
+  - sound{s=entity.blaze.ambient;volume=1.2;pitch=0.55} @self
+  - summon{type=LarycanAnello;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=13;y=120;z=16}
+  - summon{type=LarycanAnello;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=13;y=120;z=27}
+  - summon{type=LarycanAnello;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=2;y=120;z=27}
+  - summon{type=LarycanAnello;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=2;y=120;z=16}
+  - randomskill{s=Larycan_Scorta_1,Larycan_Scorta_2,Larycan_Scorta_3,Larycan_Scorta_4,Larycan_Scorta_5,Larycan_Scorta_6,Larycan_Scorta_7,Larycan_Scorta_8} @self
+  - delay 110
+  - skill{s=Larycan_Scorta_Swap} @self
+  - delay 100
+  - skill{s=Larycan_Scorta_Swap} @self
+  - delay 100
+  - skill{s=Larycan_Scorta_Swap} @self
+  - delay 100
+  - skill{s=Larycan_Scorta_Swap} @self
+  - delay 100
+  - skill{s=Larycan_Cleanup} @self
+  - skill{s=Larycan_SwapTank} @self
+  - delay 100
+  - potionclear{type=SLOW} @self
+  - potionclear{type=DAMAGE_RESISTANCE} @self
+  - skill{s=Larycan_Move} @self
+  - setstance{s=neutral} @self
+
+Larycan_Anello_Loop:
+  Skills:
+  - delay 100
+  - skill{s=Larycan_Anello_Hit} @NearestPlayer{r=64}
+  - delay 100
+  - skill{s=Larycan_Anello_Hit} @NearestPlayer{r=64}
+  - delay 100
+  - skill{s=Larycan_Anello_Hit} @NearestPlayer{r=64}
+  - delay 100
+  - skill{s=Larycan_Anello_Hit} @NearestPlayer{r=64}
+  - delay 100
+  - skill{s=Larycan_Anello_Hit} @NearestPlayer{r=64}
+
+Larycan_Anello_Hit:
+  Skills:
+  - look @target
+  - particleline{particle=reddust;c=#FF2A2A;amount=3;db=0.4;hs=0.1;vs=0.1;fo=true;syo=1.4;tyo=1} @target
+  - sound{s=entity.blaze.shoot;volume=0.9;pitch=0.55} @self
+  - delay 8
+  - particlering{particle=reddust;c=#FF2A2A;amount=10;radius=2.4;points=52;y=0.15} @target
+  - particlering{particle=reddust;c=#FF7A3C;amount=6;radius=1.5;points=36;y=1} @target
+  - sound{s=entity.generic.explode;volume=0.7;pitch=0.8} @target
+  - damage{amount=120;ignorearmor=false;pkb=true} @target
+
+Larycan_Scorta_1:
+  Skills:
+  - summon{type=LarycanScorta;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=22;y=107;z=36}
+
+Larycan_Scorta_2:
+  Skills:
+  - summon{type=LarycanScorta;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=-7;y=107;z=36}
+
+Larycan_Scorta_3:
+  Skills:
+  - summon{type=LarycanScorta;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=-7;y=107;z=7}
+
+Larycan_Scorta_4:
+  Skills:
+  - summon{type=LarycanScorta;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=22;y=107;z=7}
+
+Larycan_Scorta_5:
+  Skills:
+  - summon{type=LarycanScorta;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=20;y=107;z=21}
+
+Larycan_Scorta_6:
+  Skills:
+  - summon{type=LarycanScorta;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=-5;y=107;z=22}
+
+Larycan_Scorta_7:
+  Skills:
+  - summon{type=LarycanScorta;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=8;y=107;z=33}
+
+Larycan_Scorta_8:
+  Skills:
+  - summon{type=LarycanScorta;amount=1;radius=0;yRadius=0;inheritFaction=false;summonerIsOwner=false;summonerIsParent=true} @Location{x=7;y=107;z=9}
+
+Larycan_Scorta_Swap:
+  Skills:
+  - remove @MobsInRadius{r=80;types=LarycanScorta}
+  - delay 2
+  - randomskill{s=Larycan_Scorta_1,Larycan_Scorta_2,Larycan_Scorta_3,Larycan_Scorta_4,Larycan_Scorta_5,Larycan_Scorta_6,Larycan_Scorta_7,Larycan_Scorta_8} @self
+  - skill{s=Larycan_SwapTank} @self
+
+# Dopo i cerchi resistance: minaccia a caso su un player in arena.
+Larycan_SwapTank:
+  Skills:
+  - clearthreat @self
+  - settarget @RandomPlayer{r=64}
+  - sound{s=entity.ravager.roar;volume=1.0;pitch=1.35} @target
+  - sound{s=block.note_block.basedrum;volume=1.2;pitch=0.7} @target
+  - particlesphere{particle=reddust;c=#FF2A2A;amount=55;radius=1.3;y=1} @target
+  - particlering{particle=reddust;c=#FF7A3C;amount=5;radius=1.8;points=28;y=0.2} @target
+
+Larycan_Scorta_Aura:
+  Skills:
+  - particlering{particle=reddust;c=#F4E4B8;amount=5;radius=5;points=52;y=0.12} @self
+  - potion{type=DAMAGE_RESISTANCE;duration=14;level=6} @PIR{r=5}
+
+Larycan_Cleanup:
+  Skills:
+  - remove @MobsInRadius{r=80;types=LarycanAnello}
+  - remove @MobsInRadius{r=80;types=LarycanScorta}
+
+# Ventola: tre raggi, metodo sfere poi teleport, angoli 0 120 240.
+Larycan_Ventola:
+  Conditions:
+  - stance{s=neutral}
+  Cooldown: 6
+  Skills:
+  - setstance{s=skilling} @self
+  - particlesphere{p=reddust;c=#FF2A2A;r=1;a=50;vs=0;hs=0;y=0.5;repeatI=20;repeat=3} @self
+  - delay 60
+  - potion{type=SLOW;force=true;level=100;duration=420} @self
+  - potion{type=DAMAGE_RESISTANCE;duration=420;level=2} @self
+  - teleportto{location=8, 105, 22;y=0;p=1} @self
+  - skill{s=Larycan_Still} @self
+  - setvar{var=skill.angle;type=INTEGER;val="0"} @self
+  - setvar{var=skill.angleb;type=INTEGER;val="120"} @self
+  - setvar{var=skill.anglec;type=INTEGER;val="240"} @self
+  - varAdd{VAR=skill.angle;value=5;repeat=384;repeatI=1} @self
+  - varAdd{VAR=skill.angleb;value=5;repeat=384;repeatI=1} @self
+  - varAdd{VAR=skill.anglec;value=5;repeat=384;repeatI=1} @self
+  - projectile{oT=[ - particle{p=reddust;c=#FF2A2A;a=3;vs=0.07;hs=0.7} ];oH=[ - mmodamage{types=WEAPON,PHYSICAL;a=48;pk=true} ];v=20;mr=50;hR=0.5;vR=0.2;sE=false;sB=false;hO=<skill.var.angle>;sfo=0;repeatI=1;repeat=384;hs=true;hfs=0.5} @PIR{r=50}
+  - projectile{oT=[ - particle{p=reddust;c=#FF7A3C;a=3;vs=0.07;hs=0.7} ];oH=[ - mmodamage{types=WEAPON,PHYSICAL;a=48;pk=true} ];v=20;mr=50;hR=0.5;vR=0.2;sE=false;sB=false;hO=<skill.var.angleb>;sfo=0;repeatI=1;repeat=384;hs=true;hfs=0.5} @PIR{r=50}
+  - projectile{oT=[ - particle{p=reddust;c=#FF2A2A;a=3;vs=0.07;hs=0.7} ];oH=[ - mmodamage{types=WEAPON,PHYSICAL;a=48;pk=true} ];v=20;mr=50;hR=0.5;vR=0.2;sE=false;sB=false;hO=<skill.var.anglec>;sfo=0;repeatI=1;repeat=384;hs=true;hfs=0.5} @PIR{r=50}
+  - delay 400
+  - potionclear{type=SLOW} @self
+  - potionclear{type=DAMAGE_RESISTANCE} @self
+  - skill{s=Larycan_Move} @self
+  - setstance{s=neutral} @self
+
+# =============================================================================
+# Raggi verdi: NESSUN danno. 4× direzione yaw random. Hit player → no heal. Miss → heal.
+# =============================================================================
+Larycan_Raggi:
+  Conditions:
+  - stance{s=neutral}
+  Cooldown: 6
+  Skills:
+  - setstance{s=skilling} @self
+  - state{s=range1} @self
+  - skill{s=Larycan_Tell_Raggi} @self
+  - delay 40
+  - sound{s=block.beacon.activate;volume=1.4;pitch=1.5} @self
+  - sound{s=entity.evoker.prepare_attack;volume=1.1;pitch=1.45} @self
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=90;radius=1.4;y=1} @self
+  - particlesphere{particle=reddust;c=#00FF79;amount=50;radius=0.9;y=1.2} @self
+  - delay 18
+  - teleport{unsafe=true} @Location{x=8;y=105;z=22}
+  - skill{s=Larycan_Still} @self
+  - potion{type=SLOW;duration=450;level=99} @self
+  - potion{type=DAMAGE_RESISTANCE;duration=450;level=3} @self
+  - delay 8
+  - setvariable{var=caster.raggi_hit;type=INTEGER;value=0} @self
+  - skill{s=Larycan_Raggio_Fire} @self
+  - delay 90
+  - skill{s=Larycan_Raggio_HealCheck} @self
+  - delay 10
+  - setvariable{var=caster.raggi_hit;type=INTEGER;value=0} @self
+  - skill{s=Larycan_Raggio_Fire} @self
+  - delay 90
+  - skill{s=Larycan_Raggio_HealCheck} @self
+  - delay 10
+  - setvariable{var=caster.raggi_hit;type=INTEGER;value=0} @self
+  - skill{s=Larycan_Raggio_Fire} @self
+  - delay 90
+  - skill{s=Larycan_Raggio_HealCheck} @self
+  - delay 10
+  - setvariable{var=caster.raggi_hit;type=INTEGER;value=0} @self
+  - skill{s=Larycan_Raggio_Fire} @self
+  - delay 90
+  - skill{s=Larycan_Raggio_HealCheck} @self
+  - delay 10
+  - potionclear{type=SLOW} @self
+  - potionclear{type=DAMAGE_RESISTANCE} @self
+  - skill{s=Larycan_Move} @self
+  - setstance{s=neutral} @self
+
+# Yaw random 0-359, rasoterra, niente danno. v abbassato (era 7 -> 3.5 -> 2).
+Larycan_Raggio_Fire:
+  Skills:
+  - sound{s=entity.blaze.shoot;volume=1.2;pitch=1.5} @self
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=40;radius=0.7;y=1} @self
+  - projectile{onTick=Larycan_Raggio_Tick;onHit=Larycan_Raggio_Hit;v=4;i=1;g=0;hR=1.15;vR=1.15;hp=true;hnp=false;mr=48;md=90;syo=1.2;sfo=0.2;hO=<random.0to359>;stopAtBlock=false;requireLineOfSight=false;highAccuracyMode=false} @Forward{f=28;yo=0.2;lockpitch=true}
+
+Larycan_Raggio_Tick:
+  Skills:
+  - particle{p=reddust;c=#4AFF5C;a=6;hs=0.08;vs=0.08} @origin
+  - particle{p=reddust;c=#00FF79;a=3;hs=0.05;vs=0.05} @origin
+
+Larycan_Raggio_Hit:
+  Skills:
+  - setvariable{var=caster.raggi_hit;type=INTEGER;value=1} @self
+  - sound{s=block.amethyst_block.break;volume=1.0;pitch=1.4} @target
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=45;radius=1.0;y=1} @target
+
+Larycan_Raggio_HealCheck:
+  Conditions:
+  - variableEquals{var=caster.raggi_hit;value=0}
+  Skills:
+  - sound{s=block.beacon.power_select;volume=1.3;pitch=1.2} @self
+  - particlesphere{particle=reddust;c=#4AFF5C;amount=100;radius=1.8;y=1} @self
+  - particle{p=totem;a=18;hs=0.4;vs=0.4;y=1} @self
+  - heal{amount=140} @self
+
+# Telegraph per skill: windup 2s (delay 40) con particelle + suono dedicati.
+Larycan_Tell_Salti:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=entity.ravager.step;volume=1.4;pitch=0.5} @self
+  - sound{s=entity.goat.prepare_ram;volume=1.1;pitch=0.6;delay=20} @self
+  - particlering{particle=reddust;c=#FF2A2A;amount=4;radius=2.6;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#8B0000;amount=3;r=1.8;points=16;t=40;i=1;vy=24;oy=1.3} @self
+  - particle{p=flame;a=14;hs=0.8;vs=0.5;y=1.2;repeat=4;repeatInterval=10} @self
+
+Larycan_Tell_Minionsave:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=entity.wither_skeleton.ambient;volume=1.4;pitch=0.6} @self
+  - sound{s=block.bell.resonate;volume=1.1;pitch=0.7;delay=20} @self
+  - particlering{particle=reddust;c=#F4E4B8;amount=4;radius=3.0;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#FF2A2A;amount=3;r=2.1;points=16;t=40;i=1;vy=24;oy=1.3} @self
+  - particle{p=smoke;a=14;hs=0.8;vs=0.5;y=1.2;repeat=4;repeatInterval=10} @self
+
+Larycan_Tell_Ventola:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=entity.phantom.swoop;volume=1.4;pitch=0.6} @self
+  - sound{s=entity.breeze.wind_burst;volume=1.1;pitch=0.7;delay=20} @self
+  - particlering{particle=reddust;c=#FF7A3C;amount=4;radius=2.0;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#FFD24A;amount=3;r=1.4;points=16;t=40;i=1;vy=24;oy=1.3} @self
+
+Larycan_Tell_Raggi:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=block.beacon.ambient;volume=1.4;pitch=1.4} @self
+  - sound{s=entity.allay.item_thrown;volume=1.1;pitch=0.6;delay=20} @self
+  - particlering{particle=reddust;c=#4AFF5C;amount=4;radius=1.6;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#FF2A2A;amount=3;r=1.1;points=16;t=40;i=1;vy=24;oy=1.3} @self
+  - particle{p=totem;a=14;hs=0.8;vs=0.5;y=1.2;repeat=4;repeatInterval=10} @self
+
+Larycan_Hold:
+  Skills:
+  - setAI{ai=false} @self
+  - velocity{mode=SET;velocityx=0;velocityy=0;velocityz=0} @self
+
+Larycan_Still:
+  Skills:
+  - setvariable{var=caster.boss_hold;type=INTEGER;value=1} @self
+  - skill{s=Larycan_Hold} @self
+  - defaultstate{mid=hv_selenia;type=walk;state=idle} @self
+  - state{s=walk;r=true} @self
+
+Larycan_Move:
+  Skills:
+  - setvariable{var=caster.boss_hold;type=INTEGER;value=0} @self
+  - defaultstate{mid=hv_selenia;type=walk;state=walk} @self
+  - setAI{ai=true} @self

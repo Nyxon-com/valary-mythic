@@ -1,0 +1,335 @@
+# FX combat Geocron (HitSwing / GotHit / IdleAura / SkillTell)
+# --- GEOCRON (#00D96B / #00E600) ---
+Geocron_HitSwing:
+  Skills:
+  - state{s=hand_hit;li=4;lo=4} @self
+  - sound{s=entity.player.attack.sweep;volume=0.95;pitch=0.58} @target
+  - sound{s=block.stone.hit;volume=0.7;pitch=0.65} @target
+  - sound{s=block.rooted_dirt.hit;volume=0.65;pitch=0.8} @target
+  - particleline{particle=reddust;c=#00D96B;amount=6;db=0.14;hs=0.03;vs=0.03;fromOrigin=true;syo=1.45;tyo=1.1} @target
+  - particleline{particle=reddust;c=#00E600;amount=4;db=0.18;hs=0.05;vs=0.05;fromOrigin=true;syo=1.25;tyo=0.95} @target
+  - particle{p=sweep_attack;a=4;hs=0.35;vs=0.15;y=1.2} @target
+  - particle{p=crit;a=10;hs=0.35;vs=0.25;y=1.15} @target
+  - particle{p=reddust;c=#00D96B;a=16;hs=0.5;vs=0.25;s=1.15;y=1.1} @target
+  - particle{p=block;m=mossy_cobblestone;a=10;hs=0.4;vs=0.2;y=0.9} @target
+
+Geocron_Swing:
+  Skills:
+  - particle{p=reddust;c=#00D96B;a=4;hs=0.05;vs=0.05} @forward{f=0.7;rot=0;uo=2.15;lockpitch=true}
+  - particle{p=reddust;c=#00E600;a=4;hs=0.05;vs=0.05} @forward{f=1.25;rot=0;uo=1.85;lockpitch=true}
+  - particle{p=reddust;c=#00D96B;a=5;hs=0.05;vs=0.05} @forward{f=1.7;rot=0;uo=1.25;lockpitch=true}
+  - particle{p=reddust;c=#00E600;a=4;hs=0.05;vs=0.05} @forward{f=1.25;rot=0;uo=0.7;lockpitch=true}
+  - particle{p=reddust;c=#00D96B;a=4;hs=0.05;vs=0.05} @forward{f=0.7;rot=0;uo=0.3;lockpitch=true}
+
+Geocron_GotHit:
+  Skills:
+  - sound{s=entity.iron_golem.damage;volume=0.6;pitch=1.15} @self
+  - sound{s=block.stone.hit;volume=0.5;pitch=1.25} @self
+  - particle{p=reddust;c=#00D96B;a=12;hs=0.45;vs=0.55;s=1.1;y=1.3} @self
+  - particle{p=reddust;c=#00E600;a=7;hs=0.3;vs=0.4;s=0.9;y=1.15} @self
+  - particle{p=crit;a=7;hs=0.35;vs=0.4;y=1.4} @self
+  - particlering{particle=reddust;c=#00E600;amount=2;radius=0.8;points=12;y=1.25} @self
+
+Geocron_IdleAura:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - particlering{particle=reddust;c=#00D96B;amount=2;radius=1.45;points=20;y=0.12} @self
+  - particle{p=block;m=moss_block;a=4;hs=0.3;vs=0.15;y=0.2} @self
+
+Geocron_SkillTell:
+  Skills:
+  - sound{s=entity.ravager.roar;volume=0.6;pitch=1.35} @self
+  - sound{s=block.beacon.activate;volume=0.75;pitch=1.4} @self
+  - particlering{particle=reddust;c=#00E600;amount=5;radius=1.9;points=28;y=0.15} @self
+  - particleorbital{particle=reddust;c=#00D96B;amount=3;r=1.5;points=14;t=18;i=1;vy=26;oy=1.25} @self
+
+# =============================================================================
+# Geocron – spawn + 3 skill. Meno FX di Sylvaron.
+# Wiki: randomskill, particlesphere, teleport, @Ring, projectile, totem.
+# =============================================================================
+
+Geocron_Random:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - skill{s=Geocron_SkillTell} @self
+  - randomskill{s=GeocronSphere,Geocron_Rays,Geocron_Missile} @self
+
+
+# Spawn: allineato a Terratron/Sylvaron (orbitali + beacon + burst finale).
+Geocronspawn:
+  Skills:
+  - setstance{s=spawning} @self
+  - skill{s=Geocron_Still} @self
+  - potion{type=SLOW;duration=42;level=99} @self
+  - potion{type=WEAKNESS;duration=42;level=99} @self
+  - potion{type=DAMAGE_RESISTANCE;duration=42;level=99} @self
+  - sound{s=block.grass.break;volume=1.5;pitch=0.55} @self
+  - sound{s=block.beacon.ambient;volume=0.85;pitch=0.65} @self
+  - particleorbital{particle=reddust;c=#00D96B;amount=5;r=2.0;points=24;t=48;i=1;vy=18;oy=1.0} @self
+  - particleorbital{particle=reddust;c=#00E600;amount=4;r=3.0;points=18;t=48;i=1;vy=12;reversed=true;oy=1.45} @self
+  - particlering{particle=reddust;c=#1caf2f;amount=7;radius=2.2;points=48;y=0.15} @self
+  - particle{p=block;m=moss_block;a=55;hs=0.7;vs=0.3;y=0.2} @self
+  - particle{p=happyVillager;a=18;hs=0.55;vs=0.35;y=0.85} @self
+  - delay 16
+  - sound{s=block.azalea.break;volume=1.5;pitch=0.7} @self
+  - sound{s=block.beacon.power_select;volume=0.8;pitch=1.05} @self
+  - particlering{particle=reddust;c=#00E600;amount=7;radius=3.2;points=56;y=0.2} @self
+  - particlering{particle=reddust;c=#00D96B;amount=5;radius=2.3;points=40;y=0.95} @self
+  - particle{p=happyVillager;a=40;hs=0.85;vs=0.45;y=0.85} @self
+  - particle{p=totem;a=28;hs=0.55;vs=0.4;y=1.05} @self
+  - delay 16
+  - sound{s=block.rooted_dirt.break;volume=1.7;pitch=0.55} @self
+  - sound{s=entity.evoker.prepare_summon;volume=0.85;pitch=0.9} @self
+  - particlesphere{particle=reddust;c=#00D96B;amount=260;radius=1.9;y=1} @self
+  - particlesphere{particle=reddust;c=#00E600;amount=120;radius=1.2;y=1} @self
+  - particlering{particle=reddust;c=#1caf2f;amount=8;radius=2.5;points=56;y=0.2} @self
+  - particle{p=block;m=moss_block;a=80;hs=1.05;vs=0.4;y=0.2} @self
+  - particle{p=totem;a=45;hs=0.8;vs=0.55;y=1.1} @self
+  - fakelightning{l=false} @self
+  - sound{s=entity.lightning_bolt.thunder;volume=0.85;pitch=1.3} @self
+  - skill{s=Geocron_Move} @self
+  - setstance{s=neutral} @self
+
+
+# =============================================================================
+# Skill 1 – palle. 4 onde (Terratron 3, Sylvaron 5). Throw, no pull.
+# =============================================================================
+GeocronSphere:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - setstance{s=skilling} @self
+  - skill{s=Geocron_Tell_Sphere} @self
+  - delay 40
+  - potion{type=SLOW;duration=160;level=4} @self
+  - sound{s=entity.ravager.roar;volume=0.65;pitch=1.3} @self
+  - sound{s=block.rooted_dirt.break;volume=1.4;pitch=0.55} @self
+  - particleorbital{particle=reddust;c=#00D96B;amount=4;r=2.2;points=22;t=50;i=1;vy=16;oy=1.1} @self
+  - particlering{particle=reddust;c=#1caf2f;amount=6;radius=2.2;points=48;y=0.15} @self
+  - particle{p=block;m=moss_block;a=50;hs=0.7;vs=0.3;y=0.2} @self
+  - delay 24
+
+  # r=3
+  - particlering{particle=reddust;c=#00E600;amount=6;radius=3;points=48;y=0.1} @self
+  - delay 8
+  - sound{s=entity.iron_golem.attack;volume=1.2;pitch=0.75} @self
+  - particlesphere{particle=reddust;c=#00D96B;amount=360;radius=3;y=1} @self
+  - particlering{particle=reddust;c=#00E600;amount=6;radius=3.1;points=56;y=0.2} @self
+  - particle{p=block;m=moss_block;a=60;hs=1.0;vs=0.35;y=0.15} @self
+  - damage{amount=10;ignorearmor=false;pkb=true} @PIR{r=3}
+  - potion{type=SLOW;duration=80;level=2} @PIR{r=3}
+
+  - delay 12
+  # r=5
+  - particlering{particle=reddust;c=#00E600;amount=7;radius=5;points=56;y=0.1} @self
+  - delay 8
+  - sound{s=entity.iron_golem.attack;volume=1.35;pitch=0.65} @self
+  - particlesphere{particle=reddust;c=#00D96B;amount=520;radius=5;y=1} @self
+  - particlering{particle=reddust;c=#00E600;amount=7;radius=5.2;points=64;y=0.2} @self
+  - particle{p=block;m=moss_block;a=80;hs=1.4;vs=0.4;y=0.15} @self
+  - damage{amount=13;ignorearmor=false;pkb=true} @PIR{r=5}
+  - potion{type=SLOW;duration=90;level=2} @PIR{r=5}
+
+  - delay 12
+  # r=7
+  - particlering{particle=reddust;c=#00E600;amount=8;radius=7;points=64;y=0.1} @self
+  - delay 8
+  - sound{s=block.azalea.break;volume=1.4;pitch=0.6} @self
+  - particlesphere{particle=reddust;c=#00D96B;amount=680;radius=7;y=1} @self
+  - particlering{particle=reddust;c=#00E600;amount=8;radius=7.2;points=72;y=0.2} @self
+  - particle{p=block;m=moss_block;a=95;hs=1.7;vs=0.45;y=0.15} @self
+  - damage{amount=14;ignorearmor=false;pkb=true} @PIR{r=7}
+  - potion{type=SLOW;duration=100;level=2} @PIR{r=7}
+
+  - delay 12
+  # r=9
+  - particlering{particle=reddust;c=#00E600;amount=8;radius=9;points=72;y=0.1} @self
+  - delay 8
+  - sound{s=entity.generic.explode;volume=1.4;pitch=0.6} @self
+  - sound{s=block.rooted_dirt.break;volume=1.6;pitch=0.5} @self
+  - particlesphere{particle=reddust;c=#00D96B;amount=820;radius=9;y=1} @self
+  - particlering{particle=reddust;c=#00E600;amount=8;radius=9.2;points=80;y=0.2} @self
+  - particle{p=block;m=moss_block;a=110;hs=2.0;vs=0.5;y=0.2} @self
+  - particle{p=largeexplode;a=4;hs=0.4;vs=0.2;y=0.5} @self
+  - damage{amount=16;ignorearmor=false;pkb=true} @PIR{r=9}
+  - potion{type=SLOW;duration=110;level=2} @PIR{r=9}
+  - delay 80
+  - setstance{s=neutral} @self
+
+
+# =============================================================================
+# Skill 2 – TP centro, 12 raggi (360/30), 3 volte. Wiki: teleport, @Ring, projectile.
+# Onda 2/3 ruotate 15°/30° così i buchi della prima non restano safe.
+# =============================================================================
+Geocron_Rays:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - setstance{s=skilling} @self
+  - skill{s=Geocron_Tell_Rays} @self
+  - delay 40
+  - state{s=tesla;li=5;lo=5} @self
+  - potion{type=SLOW;duration=140;level=99} @self
+  - sound{s=entity.evoker.prepare_attack;volume=1.2;pitch=0.7} @self
+  - teleport{unsafe=true} @Location{x=4;y=67;z=-34}
+  - skill{s=Geocron_Still} @self
+  - particle{p=block;m=moss_block;a=40;hs=0.6;vs=0.25;y=0.15} @self
+  - delay 16
+  - skill{s=Geocron_Ray_Wave;pitch=0.65;ry=0} @self
+  - delay 22
+  - skill{s=Geocron_Ray_Wave;pitch=0.7;ry=0.26} @self
+  - delay 22
+  - skill{s=Geocron_Ray_Wave;pitch=0.6;ry=0.52} @self
+  - delay 50
+  - skill{s=Geocron_Move} @self
+  - setstance{s=neutral} @self
+
+Geocron_Ray_Wave:
+  Skills:
+  - sound{s=entity.blaze.shoot;volume=1.1;pitch=<skill.pitch|0.65>} @self
+  - projectile{onTick=Geocron_Ray_Tick;onHit=Geocron_Ray_Hit;v=18;i=1;g=0;hR=0.7;vR=0.8;hp=true;hnp=false;mr=22;syo=1.0;sfo=0.4;stopAtBlock=false;stopAtEntity=false;requireLineOfSight=false;highAccuracyMode=false} @Ring{r=20;p=12;oy=1;ry=<skill.ry|0>}
+
+Geocron_Ray_Tick:
+  Skills:
+  - particle{p=reddust;c=#00D96B;a=8;hs=0.05;vs=0.05} @origin
+  - particle{p=reddust;c=#00E600;a=4;hs=0.1;vs=0.1} @origin
+
+Geocron_Ray_Hit:
+  Skills:
+  - sound{s=entity.iron_golem.attack;volume=0.9;pitch=0.8}
+  - particle{p=reddust;c=#00D96B;a=12;hs=0.25;vs=0.2;y=1}
+  - particle{p=block;m=moss_block;a=16;hs=0.3;vs=0.25;y=0.2}
+  - damage{amount=12;ignorearmor=false;pkb=true}
+
+
+# =============================================================================
+# Skill 3 – missile homing. Wiki missile (eredita projectile). Slow II sul boss.
+# Hit: levitation + danno a intervalli. onStart orbital resta attaccato al missile.
+# =============================================================================
+Geocron_Missile:
+  Conditions:
+  - stance{s=neutral}
+  Skills:
+  - setstance{s=skilling} @self
+  - skill{s=Geocron_Tell_Missile} @self
+  - delay 40
+  - potion{type=SLOW;duration=120;level=1} @self
+  - sound{s=entity.evoker.prepare_attack;volume=1.35;pitch=0.55} @self
+  - sound{s=block.rooted_dirt.break;volume=1.2;pitch=0.45} @self
+  - particleorbital{particle=reddust;c=#00E600;amount=5;r=1.15;points=16;t=44;i=1;vy=26;oy=1.35} @self
+  - particleorbital{particle=reddust;c=#00D96B;amount=4;r=1.7;points=14;t=44;i=1;vy=16;reversed=true;oy=1.55} @self
+  - particlesphere{particle=reddust;c=#00E600;amount=90;radius=0.7;y=1.4} @self
+  - particle{p=totem;a=18;hs=0.25;vs=0.3;y=1.4} @self
+  - delay 42
+  - skill{s=Geocron_Missile_Fire} @PIR{r=48;limit=1;sort=NEAREST}
+  - delay 40
+  - setstance{s=neutral} @self
+
+Geocron_Missile_Fire:
+  Skills:
+  - look
+  - sound{s=entity.breeze.shoot;volume=1.2;pitch=0.7} @self
+  - sound{s=entity.evoker.cast_spell;volume=0.9;pitch=0.85} @self
+  - missile{onStart=Geocron_Missile_Start;onTick=Geocron_Missile_Tick;onHit=Geocron_Missile_Hit;onEnd=Geocron_Missile_End;v=5.0;i=1;in=0.7;hR=1.6;vR=1.7;hp=true;hnp=false;mr=56;md=120;syo=1.45;sfo=0.55;stopAtBlock=false;requireLineOfSight=false;highAccuracyMode=false}
+
+Geocron_Missile_Start:
+  Skills:
+  - particleorbital{particle=reddust;c=#00E600;amount=4;r=0.42;points=12;t=90;i=1;vy=34} @origin
+  - particleorbital{particle=reddust;c=#00D96B;amount=3;r=0.68;points=10;t=90;i=1;vy=20;reversed=true} @origin
+  - particlesphere{particle=reddust;c=#00E600;amount=70;radius=0.55} @origin
+  - particle{p=totem;a=14;hs=0.15;vs=0.15} @origin
+
+Geocron_Missile_Tick:
+  Skills:
+  - particlesphere{particle=reddust;c=#00E600;amount=22;radius=0.32} @origin
+  - particle{p=reddust;c=#00D96B;a=8;hs=0.07;vs=0.07} @origin
+  - particle{p=totem;a=3;hs=0.05;vs=0.05} @origin
+  - particle{p=happyVillager;a=2;hs=0.04;vs=0.04} @origin
+
+Geocron_Missile_Hit:
+  Skills:
+  - sound{s=entity.generic.explode;volume=1.15;pitch=0.85}
+  - sound{s=block.beacon.power_select;volume=0.9;pitch=1.35}
+  - particlesphere{particle=reddust;c=#00E600;amount=220;radius=1.35;y=1}
+  - particlesphere{particle=reddust;c=#00D96B;amount=120;radius=0.8;y=1.1}
+  - particle{p=totem;a=36;hs=0.55;vs=0.7;y=1.2}
+  - particle{p=happyVillager;a=24;hs=0.45;vs=0.5;y=1}
+  - potion{type=LEVITATION;duration=45;level=1}
+  - skill{s=Geocron_Missile_DoT}
+
+Geocron_Missile_DoT:
+  Skills:
+  - damage{amount=4;ignorearmor=false;pkb=true}
+  - particle{p=reddust;c=#00E600;a=10;hs=0.25;vs=0.45;y=0.9}
+  - particle{p=totem;a=6;hs=0.2;vs=0.35;y=1}
+  - delay 5
+  - damage{amount=4;ignorearmor=false;pkb=true}
+  - particle{p=reddust;c=#00D96B;a=10;hs=0.25;vs=0.45;y=0.9}
+  - delay 5
+  - damage{amount=4;ignorearmor=false;pkb=true}
+  - particle{p=totem;a=6;hs=0.2;vs=0.35;y=1}
+  - delay 5
+  - damage{amount=4;ignorearmor=false;pkb=true}
+  - particle{p=reddust;c=#00E600;a=10;hs=0.25;vs=0.45;y=0.9}
+  - delay 5
+  - damage{amount=4;ignorearmor=false;pkb=true}
+  - particle{p=happyVillager;a=8;hs=0.25;vs=0.4;y=1}
+  - delay 5
+  - damage{amount=4;ignorearmor=false;pkb=true}
+  - particle{p=reddust;c=#00D96B;a=10;hs=0.25;vs=0.45;y=0.9}
+  - delay 5
+  - damage{amount=4;ignorearmor=false;pkb=true}
+  - particle{p=totem;a=8;hs=0.25;vs=0.4;y=1}
+
+Geocron_Missile_End:
+  Skills:
+  - particle{p=reddust;c=#00D96B;a=28;hs=0.35;vs=0.35} @origin
+  - particle{p=happyVillager;a=8;hs=0.2;vs=0.2} @origin
+
+# Telegraph per skill: windup 2s (delay 40) con particelle + suono dedicati.
+Geocron_Tell_Sphere:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=block.respawn_anchor.charge;volume=1.4;pitch=0.6} @self
+  - sound{s=block.rooted_dirt.break;volume=1.1;pitch=0.5;delay=20} @self
+  - particlering{particle=reddust;c=#00D96B;amount=4;radius=2.6;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#00E600;amount=3;r=1.8;points=16;t=40;i=1;vy=24;oy=1.3} @self
+  - particle{p=block;m=mossy_cobblestone;a=14;hs=0.8;vs=0.5;y=1.2;repeat=4;repeatInterval=10} @self
+
+Geocron_Tell_Rays:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=block.beacon.activate;volume=1.4;pitch=1.7} @self
+  - sound{s=entity.illusioner.prepare_mirror;volume=1.1;pitch=1.2;delay=20} @self
+  - particlering{particle=reddust;c=#00E600;amount=4;radius=1.8;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#FFFFFF;amount=3;r=1.3;points=16;t=40;i=1;vy=24;oy=1.3} @self
+  - particle{p=totem;a=14;hs=0.8;vs=0.5;y=1.2;repeat=4;repeatInterval=10} @self
+
+Geocron_Tell_Missile:
+  Skills:
+  - potion{type=SLOW;duration=40;level=3} @self
+  - sound{s=entity.firework_rocket.launch;volume=1.4;pitch=0.6} @self
+  - sound{s=item.crossbow.loading_middle;volume=1.1;pitch=0.7;delay=20} @self
+  - particlering{particle=reddust;c=#3DFF6A;amount=4;radius=2.0;points=40;y=0.15;repeat=4;repeatInterval=10} @self
+  - particleorbital{particle=reddust;c=#B6FF3C;amount=3;r=1.4;points=16;t=40;i=1;vy=24;oy=1.3} @self
+  - particle{p=smoke;a=14;hs=0.8;vs=0.5;y=1.2;repeat=4;repeatInterval=10} @self
+
+Geocron_Hold:
+  Skills:
+  - setAI{ai=false} @self
+  - velocity{mode=SET;velocityx=0;velocityy=0;velocityz=0} @self
+
+Geocron_Still:
+  Skills:
+  - setvariable{var=caster.boss_hold;type=INTEGER;value=1} @self
+  - skill{s=Geocron_Hold} @self
+  - defaultstate{mid=bl_frankie;type=walk;state=idle} @self
+  - state{s=walk;r=true} @self
+
+Geocron_Move:
+  Skills:
+  - setvariable{var=caster.boss_hold;type=INTEGER;value=0} @self
+  - defaultstate{mid=bl_frankie;type=walk;state=walk} @self
+  - setAI{ai=true} @self
