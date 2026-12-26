@@ -1,20 +1,25 @@
-# Boss MythicMobs di ValaryRPG
+![valary-mythic: six MythicMobs bosses with their skills](.github/banner.jpg)
 
-Sei boss usati in produzione, con le skill. I file sono YAML di MythicMobs: niente jar, niente spawner, niente modello 3D.
+# ValaryRPG bosses for MythicMobs
 
-I modelli citati (`bl_frankie`, `vine_guardian`, `am_goblin_boss`, `experience_golem`, `hv_selenia`) non sono in questo repository. Sono asset con licenza propria. Senza il modello il boss resta uno scheletro o uno zombie invisibile, con la bossbar e le skill.
+Six bosses with their skills, from the ValaryRPG server. The files are MythicMobs YAML: no jar, no spawners, no 3D models. More on the [portfolio](https://nyxon-dun.vercel.app/minecraft#bosses).
 
-| Boss | Vita | Danno | Cartella di origine |
+| Boss | Health | Damage | From |
 |---|---:|---:|---|
-| Geocron | 700 | 27 | espansione 1 |
-| Sylvaron | 1300 | 29 | espansione 1 |
-| Terratron | 500 | 24 | espansione 1 |
-| Traghion | 2300 | 35 | espansione 1 |
-| Larycan | 3000 | 44 | espansione 2 |
-| Putran | 4200 | 46 | espansione 2 |
+| Terratron | 500 | 24 | expansion 1 |
+| Geocron | 700 | 27 | expansion 1 |
+| Sylvaron | 1300 | 29 | expansion 1 |
+| Traghion | 2300 | 35 | expansion 1 |
+| Larycan | 3000 | 44 | expansion 2 |
+| Putran | 4200 | 46 | expansion 2 |
 
-`skills/Boss_Pin.yml` inchioda il boss al punto di spawn durante l'intro. I mob secondari (pozzanghere, torrette, scorte, fonti) stanno nello stesso file del boss. Le linee di Larycan usano offset dell'arena: sono la meccanica, non una lista di spawner.
+## Install
 
-Copia `mobs/` in `plugins/MythicMobs/Mobs/` e `skills/` in `plugins/MythicMobs/Skills/`, poi `/mm reload`.
+Copy `mobs/` to `plugins/MythicMobs/Mobs/` and `skills/` to `plugins/MythicMobs/Skills/`, then run `/mm reload`.
 
-Il video di un fight non è in questo repository. Sul portfolio c'è lo spazio pronto.
+## Notes
+
+- The models the files refer to (`bl_frankie`, `vine_guardian`, `am_goblin_boss`, `experience_golem`, `hv_selenia`) have their own license and are not in this repository. Without the model, the boss is an invisible skeleton or zombie with its boss bar and skills.
+- `skills/Boss_Pin.yml` holds the boss at its spawn point during the intro.
+- Secondary mobs (puddles, turrets, escorts, sources) are in the same file as their boss.
+- Larycan's lines use arena offsets. They are part of the mechanic, not a list of spawners.
